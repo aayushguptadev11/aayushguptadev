@@ -10,8 +10,8 @@
 [![Framer Motion](https://img.shields.io/badge/Framer-13-0055FF?style=flat&logo=framer&logoColor=white)](https://www.framer.com/motion)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-🚀-22C55E?style=for-the-badge)](https://www.aayushguptadev.in/)
-[![Report Bug](https://img.shields.io/badge/Report_Bug-🐛-EF4444?style=for-the-badge)](https://github.com/aayushguptadev11/portfolio/issues)
-[![Request Feature](https://img.shields.io/badge/Request_Feature-💡-F59E0B?style=for-the-badge)](https://github.com/aayushguptadev11/portfolio/issues)
+[![Report Bug](https://img.shields.io/badge/Report_Bug-🐛-EF4444?style=for-the-badge)](https://github.com/aayushguptadev11/aayushguptadev/issues)
+[![Request Feature](https://img.shields.io/badge/Request_Feature-💡-F59E0B?style=for-the-badge)](https://github.com/aayushguptadev11/aayushguptadev/issues)
 
 </div>
 
@@ -37,7 +37,11 @@
 
 A modern, responsive portfolio website built with **React** and **Tailwind CSS**. Features smooth animations, dark/light mode, contact form with email integration, and a clean, professional design.
 
-**Live URL:** not deployed yet — *GitHub + Vercel deployment behind a GoDaddy custom domain is pending. Domain, SEO, and production env tasks are tracked in [Pending deployment work](#-pending-deployment-work).*
+**Live URL:** [https://www.aayushguptadev.in/](https://www.aayushguptadev.in/)
+
+**Vercel URL:** [https://aayushguptadev.vercel.app/](https://aayushguptadev.vercel.app/)
+
+**GitHub repo:** [aayushguptadev11/aayushguptadev](https://github.com/aayushguptadev11/aayushguptadev) — Vercel deploys from the `main` branch on every push. Remaining production tasks are tracked in [Pending deployment work](#-pending-deployment-work).
 
 ---
 
@@ -129,7 +133,7 @@ A modern, responsive portfolio website built with **React** and **Tailwind CSS**
 
 ```bash
 # Clone the repository
-git clone https://github.com/aayushguptadev11/portfolio.git
+git clone https://github.com/aayushguptadev11/aayushguptadev.git
 
 # Navigate to project directory
 cd portfolio
@@ -203,8 +207,8 @@ Root files worth knowing:
 
 | Path | Purpose |
 |------|---------|
-| `vercel.json` | SPA rewrite + security headers (X-Frame-Options, HSTS, asset caching) |
-| `public/_redirects` | Same SPA fallback for Netlify / Cloudflare-style hosts |
+| `vercel.json` | Vercel config: SPA rewrite, security headers + CSP (X-Frame-Options, HSTS, nosniff), immutable cache for `/assets/*` |
+| `public/robots.txt`, `public/sitemap.xml` | Crawler rules and sitemap for `https://www.aayushguptadev.in/` |
 | `.env.example` | Template for the six `VITE_*` environment variables |
 | `report/` | Verification reports + prioritized remediation checklist |
 
@@ -226,19 +230,19 @@ Root files worth knowing:
 
 ## ⏳ Pending deployment work
 
-> **Note:** The website is **not live yet**. Everything that depends on the real deployment — the final domain, SEO files, and production environment variables — will be handled when the site goes live. Until then these items stay intentionally open; they are not runtime bugs on the current build.
+> **Note:** The website is live at **https://www.aayushguptadev.in/** on **Vercel**, deployed from **GitHub** (`aayushguptadev11/aayushguptadev`, branch `main`). The custom domain uses GoDaddy DNS: `www` CNAME to Vercel (`97b1d17a58cfe35c.vercel-dns-017.com`), apex `A` record `216.198.79.1` redirecting to `www`. GitHub Pages has been removed.
 
-The site will be redeployed on **GitHub + Vercel** behind a **GoDaddy-purchased custom domain**. Until DNS is live, these remain pending:
+Remaining items:
 
-- [x] **P0-04 — Canonical URL / SEO:** `index.html` (`og:url` + canonical), `src/config/`, `public/sitemap.xml`, and `public/robots.txt` now use the final domain `https://www.aayushguptadev.in/`. Resubmit the sitemap in Google Search Console once DNS is live.
-- [ ] **P0-06 — Contact form credentials:** set `VITE_SHEETDB_URL` and the three EmailJS keys in the deployed environment. Without them the form shows “Contact form is not configured” for every visitor.
+- [x] **P0-04 — Canonical URL / SEO:** `index.html` (`og:url` + canonical), `src/config/`, `public/sitemap.xml`, and `public/robots.txt` use the final domain `https://www.aayushguptadev.in/`. DNS is live; resubmit the sitemap in Google Search Console.
+- [ ] **P0-06 — Contact form credentials:** make sure the SheetDB URL and the three EmailJS keys are set in Vercel (Production + Preview) and test a real submission. Without them the form shows “Contact form is not configured”.
 - [ ] **P2-10 — Contact proxy:** the form still calls SheetDB and EmailJS directly from the browser. Move both behind a serverless function (Vercel Function) before promoting the form widely.
 
 ### Deferred — to be picked up later
 
 These are intentionally postponed; the README only records them so they are not forgotten.
 
-1. **Contact form end-to-end test** — local keys are configured, but a real submission can only be verified once `VITE_SHEETDB_URL` and the three EmailJS keys are set in the deployed environment (see P0-06 above). The validation and error-handling paths are tested; real submission will be verified after deployment.
+1. **Contact form end-to-end test** — local keys are configured, but a real submission still needs to be tested on the live Vercel site (see P0-06 above). The validation and error-handling paths are tested.
 2. **Remaining low-severity finding (B-3)** — project “Code” links still point at the GitHub profile root. B-1, B-2a, B-4 and B-5 were fixed on 2026-12-08 (measurements above).
 
 ---
@@ -267,35 +271,51 @@ VITE_LINKEDIN_URL=https://linkedin.com/in/YOUR_PROFILE
 
 ## 🚢 Deployment
 
-### Vercel (Recommended)
+The project is deployed on **Vercel** at **https://aayushguptadev.vercel.app/** with the custom domain **https://www.aayushguptadev.in/**. The Vercel project is connected to the GitHub repo [aayushguptadev11/aayushguptadev](https://github.com/aayushguptadev11/aayushguptadev), so every push to `main` deploys automatically. Vercel reads its settings from `vercel.json`; no dashboard rewrite or header rules are needed. GitHub Pages is no longer used.
+
+### Required build settings
+
+| Setting | Value |
+|---------|-------|
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Node.js | 18.x or newer |
+| Environment variables | all six `VITE_*` values below, in **Production** and **Preview** |
+
+`VITE_SHEETDB_URL`, `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, `VITE_EMAILJS_PUBLIC_KEY`, `VITE_GITHUB_URL`, `VITE_LINKEDIN_URL`
+
+Without the SheetDB and EmailJS keys the contact form shows “Contact form is not configured”. Env vars are baked in at build time, so set them **before** the first deploy and redeploy after any change.
+
+### Vercel (GitHub connected)
 
 ```bash
-# Install Vercel CLI
+# One-time: link this folder to the Vercel project
 npm i -g vercel
+vercel link
 
-# Deploy
-vercel
+# Optional manual deploy (pushes to main deploy automatically)
+vercel --prod
 ```
 
-### Netlify
+What `vercel.json` adds on Vercel:
+- SPA rewrite: unknown paths (without a file extension) serve `index.html`; static files and `/assets/*` are served as-is.
+- Security headers: `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and a `Content-Security-Policy` that allows Google Fonts, SheetDB, and EmailJS.
+- `Cache-Control: public, max-age=31536000, immutable` for `/assets/*`.
 
-```bash
-# Install Netlify CLI
-npm i -g netlify-cli
+### Custom domain (GoDaddy → Vercel)
 
-# Build & Deploy
-npm run build
-netlify deploy --prod --dir=dist
-```
+Current DNS setup in GoDaddy:
 
-### GitHub Pages
+| Type | Name | Value |
+|------|------|-------|
+| `CNAME` | `www` | `97b1d17a58cfe35c.vercel-dns-017.com` (target shown by Vercel) |
+| `A` | `@` | `216.198.79.1` |
 
-```bash
-npm run build
-# Push dist/ to gh-pages branch
-```
+- `https://www.aayushguptadev.in/` is the primary domain and matches the canonical URL in `index.html`.
+- `aayushguptadev.in` and `http://` requests return `308` and redirect to `https://www.aayushguptadev.in/`.
+- After a DNS change, resubmit `sitemap.xml` in Google Search Console.
 
-**Important:** Add environment variables in your hosting platform's dashboard.
+**Important:** Add the environment variables in the Vercel project settings for both Production and Preview, then redeploy.
 
 ---
 

@@ -3,7 +3,7 @@ import { NOT_FOUND } from '../../config/errors.js'
 import { PROFILE } from '../../config/profile.js'
 
 /**
- * 404 page for unknown paths. Vercel/Netlify rewrites serve index.html, so the
+ * 404 page for unknown paths. The Vercel SPA rewrite serves index.html, so the
  * app decides whether to render the real content or this page client-side.
  *
  * @param {Object} props

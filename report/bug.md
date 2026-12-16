@@ -79,7 +79,7 @@
 - Test rows were deleted after verification; the sheet contains only headers.
 - Console missing-env warnings are gone; Footer LinkedIn/GitHub links now render from env.
 
-**Remaining:** Make sure the same env vars are set in the Vercel/Netlify project settings for production.
+**Remaining:** Make sure the same env vars are set in the Vercel project settings (Production + Preview) for production.
 
 ---
 
@@ -92,7 +92,7 @@
 - README says B-3 is open because Code links "still point at the GitHub profile root". The code now stores `github: null`, and the actual bug is the opposite: dead Code buttons (BUG-01).
 - README says AOS desktop duration is 300 ms in two places. The code and `src/test/aos-config.test.jsx` use **200 ms** desktop / 150 ms mobile.
 - README "B-2a social links: closed" and "local `.env` exists" were not true at review time (BUG-02). Both are now true after `.env` was added, so update the README to match.
-- README says `public/_redirects` exists (it does), but the README file-tree list does not mention `public/404.html`.
+- README said `public/_redirects` existed, but the file-tree list did not mention `public/404.html`. (Both files were removed on 2026-12-16.)
 
 **Suggested fix:** Update the README remediation section after fixing BUG-01 and BUG-02, and remove or create the referenced `report/` files.
 
@@ -113,11 +113,11 @@
 
 ### BUG-05 — Low — Soft 404: unknown paths return HTTP 200 and use the home page title
 
-**Where:** `vercel.json`, `public/_redirects`, `src/App.jsx`, `public/404.html`
+**Where:** `vercel.json`, `src/App.jsx` (`public/_redirects`, `public/404.html`, and `.nojekyll` were removed on 2026-12-16; the site is Vercel-only now)
 
 **What happens:**
 - Unknown paths (tested `/does-not-exist`) render the client-side NotFound page correctly.
-- On Vercel and Netlify, the SPA rewrite (`/(.*)` and `/*` → `/index.html` with 200) serves `index.html` for unknown paths. So the status is **200**, and `public/404.html` is never served.
+- On Vercel, the SPA rewrite (`/(.*)` → `/index.html` with 200) serves `index.html` for unknown paths. So the status is **200**, and the static 404 page was never served (it was removed on 2026-12-16).
 - The document title stays **"Ayush Gupta | Web Developer"** on the NotFound screen.
 
 **Impact:** Search engines see a soft 404 / duplicate homepage. Users still see the 404 UI.
@@ -160,8 +160,8 @@
 ## 4. Not Verified
 
 - ~~Real contact form submission to SheetDB / EmailJS~~ — now verified (see Checks Run and BUG-02).
-- Production deployment headers/rewrite behavior on actual Vercel or Netlify hosting (tested with local dev and `vite preview` only).
-- Production environment variables on Vercel/Netlify (local `.env` works; deployed env not checked).
+- ~~Production deployment headers/rewrite behavior on actual Vercel hosting~~ — verified on https://www.aayushguptadev.in/ on 2026-12-16 (SPA rewrite, security headers, asset cache).
+- Production environment variables on Vercel (form loads without the "not configured" warning; a real live submission is still untested).
 - Real screen reader testing (ARIA/inert behavior checked via DOM and automated tests only).
 - Visual pixel review of light/dark themes on all breakpoints (no screenshots analyzed).
 
@@ -172,4 +172,4 @@
 1. **BUG-01** — hide dead Code buttons (small code fix + test).
 2. **BUG-03** — fix README so it matches code.
 3. **BUG-04 / BUG-05 / BUG-06** — polish labels, a11y, soft-404 title, and form error clearing.
-4. **BUG-02 (resolved)** — only remaining follow-up: set the same env vars on Vercel/Netlify for production.
+4. **BUG-02 (resolved)** — only remaining follow-up: confirm the same env vars in Vercel Production + Preview.

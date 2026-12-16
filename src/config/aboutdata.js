@@ -78,7 +78,7 @@ export const ABOUT_MODAL_DATA = {
 
 // Counts derive from the canonical arrays so the displayed stats can never drift.
 export const STATS = [
-  { target: PROJECTS.length, suffix: '+', label: 'Projects Built' },
-  { target: ABOUT_MODAL_DATA.experience.length, suffix: '+', label: 'Development Experiences' },
-  { target: CERTIFICATIONS.length, suffix: '+', label: 'Certificates & Activities' },
+  { target: PROJECTS.length, suffix: '+', label: 'Projects' },
+  { target: ABOUT_MODAL_DATA.experience.length, suffix: '+', label: 'Experiences' },
+  { target: CERTIFICATIONS.length, suffix: '+', label: 'Certificates' },
 ]
