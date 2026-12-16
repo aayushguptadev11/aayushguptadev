@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.dark {
+    color-scheme: dark;
+}
+
+/* ── Hide system cursor on desktop (custom cursor handles it) ──
+   Actual hiding lives with the `has-custom-cursor` class further down so that
+   touch-capable laptops (mouse + touchscreen) never lose their pointer. */
+
+/* ── Keep system cursor on touch devices ── */
+@media (pointer: coarse) {
+    * {
+        cursor: auto !important;
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    /* Fallback for anchors: keeps section titles clear of the fixed navbar */
+    scroll-padding-top: 40px;
+}
+
+@media (max-width: 639px) {
+    html {
+        scroll-padding-top: 40px;
+    }
+}
+
+/*
+  NOTE: the fixed-navbar offset lives only in `scroll-padding-top` on <html>
+  above. Adding `scroll-margin-top` to the sections as well would apply the
+  offset twice (browser adds both), landing every anchor jump ~40px too high.
+*/
+
+/* ── Global focus visibility (dark navbar made the UA outline invisible) ── */
+:where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.dark :where(a, button, input, textarea, select, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline-color: #60a5fa;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.22);
+}
+
+/* ── Mobile: keep 16px inputs so iOS Safari does not zoom on focus ── */
+@media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']),
+    textarea,
+    select {
+        font-size: 16px;
+    }
+}
+
+/* ── Safe-area support (notched phones) ── */
+.safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+
+/* Prevent horizontal overflow */
+body {
+    overflow-x: hidden;
+}
+
+.star-shape {
+    clip-path: polygon(
+        50% 0%,
+        61% 35%,
+        98% 35%,
+        68% 57%,
+        79% 91%,
+        50% 70%,
+        21% 91%,
+        32% 57%,
+        2% 35%,
+        39% 35%
+    );
+}
+
+/* ─── Custom Scrollbar for Modal ─────────────────────────────── */
+.modal-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.3);
+    border-radius: 9999px;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.5);
+}
+
+/* Firefox scrollbar */
+.modal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(59, 130, 246, 0.3) transparent;
+    /* Stop scroll chaining from the dialog to the page behind it */
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ─── Screen Reader Only ────────────────────────────────── */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* ─── Shimmer Animation for Skeleton ────────────────────── */
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* ─── Touch-specific tap highlight removal ──────────────── */
+@media (hover: none) and (pointer: coarse) {
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+    a, button {
+        -webkit-touch-callout: none;
+    }
+
+    /* Comfortable minimum tap targets on touch devices */
+    button,
+    [role='button'] {
+        touch-action: manipulation;
+    }
+}
+
+/* ─── Custom cursor is only enabled when JS confirms a real pointer ─── */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+    body.has-custom-cursor,
+    body.has-custom-cursor *,
+    body.has-custom-cursor *::before,
+    body.has-custom-cursor *::after {
+        cursor: none !important;
+    }
+}
+
+/* ─── Reduced Motion ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .animate-bounce,
+    .animate-pulse,
+    .animate-ping {
+        animation: none !important;
+    }
+
+    /* AOS is initialised with `disable: prefersReducedMotion`, so its elements
+       never get `.aos-animate` and keep aos.css's `opacity: 0`. Lazy sections
+       mount after init, which left their content invisible — force it on. */
+    [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ─── Print Styles ───────────────────────────────────────── */
+@media print {
+    /* Hide only interactive / overlay elements */
+    nav,
+    .fixed:not(section),
+    canvas,
+    [data-cursor-layer],
+    button[aria-label='Scroll to top'],
+    button[aria-label='Open navigation menu'],
+    button[aria-label='Close navigation menu'],
+    button[aria-label^='Switch to'] {
+        display: none !important;
+    }
+
+    /* Page setup */
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* Preserve backgrounds & gradients */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+    }
+
+    /* Each section = new page */
+    section {
+        page-break-before: always;
+        page-break-inside: avoid;
+        break-before: page;
+        break-inside: avoid;
+        min-height: auto !important;
+        padding: 20mm 10mm !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+    }
+
+    /* First section — no extra page break */
+    section:first-of-type {
+        page-break-before: auto;
+        break-before: auto;
+    }
+
+    /* Hero section special handling */
+    #home {
+        min-height: 100vh !important;
+        justify-content: center !important;
+        align-items: center !important;
+    }
+
+    /* Grid layouts — proper columns on print */
+    .grid {
+        display: grid !important;
+        gap: 12px !important;
+    }
+
+    /* Images — fit within page */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+        page-break-inside: avoid;
+    }
+
+    /* Cards — keep together */
+    .rounded-2xl,
+    .rounded-xl,
+    .rounded-3xl {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Links — show URL for external */
+    a[href^='http']::after {
+        content: ' (' attr(href) ')';
+        font-size: 0.6rem;
+        color: inherit !important;
+        opacity: 0.5;
+        word-break: break-all;
+    }
+
+    a[href^='#']::after {
+        content: '';
+    }
+
+    /* Footer — last page, no break before */
+    footer {
+        page-break-before: auto !important;
+        break-before: auto !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Skill bars — keep label + bar together */
+    .group {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Timeline items — keep together */
+    .relative.mb-8,
+    .relative.mb-12,
+    .relative.mb-16 {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}

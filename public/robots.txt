@@ -1,0 +1,10 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://www.aayushguptadev.in/sitemap.xml
+
+# Disallow admin paths
+Disallow: /api/
+Disallow: /*.json$

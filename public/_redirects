@@ -1,0 +1,4 @@
+# SPA fallback — must be 200 (a 404 status here would make the whole site
+# look "not found" to crawlers)
+/assets/*  /assets/:splat  200
+/*         /index.html      200
