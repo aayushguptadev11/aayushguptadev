@@ -13,9 +13,9 @@ describe('Projects filter', () => {
 
     await user.click(screen.getByRole('button', { name: 'Frontend' }))
 
-    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2)
-    expect(screen.queryByText(/TaskFlow/)).not.toBeInTheDocument()
-    expect(screen.queryByText(/Connectly/)).not.toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1)
+    expect(screen.queryByText(/HG Blogs/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Star Test System/)).not.toBeInTheDocument()
   })
 
   it('uses a fixed-height certificate-style preview with accent bar and view hints', () => {

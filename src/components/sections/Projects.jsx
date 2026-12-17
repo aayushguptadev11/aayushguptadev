@@ -4,8 +4,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import project1 from '../../assets/projects/project1.webp'
 import project2 from '../../assets/projects/project2.webp'
 import project3 from '../../assets/projects/project3.webp'
-import project4 from '../../assets/projects/project4.webp'
-import project5 from '../../assets/projects/project5.webp'
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
 import { ChevronDown, ExternalLink } from 'lucide-react'
 import { PROJECTS, PROJECTS_SECTION } from '../../config/projectdata.js'
@@ -21,8 +19,6 @@ const PROJECT_IMAGES = {
     1: project1,
     2: project2,
     3: project3,
-    4: project4,
-    5: project5,
 }
 
 /**
