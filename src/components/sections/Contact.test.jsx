@@ -191,6 +191,24 @@ describe('contact form', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('clears the submit error when the visitor edits a field', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const user = userEvent.setup()
+    const Contact = await loadContact()
+    const emailjs = (await import('@emailjs/browser')).default
+    emailjs.send.mockReset().mockRejectedValue(new Error('email down'))
+    fetchMock.mockRejectedValue(new Error('sheetdb down'))
+    render(<Contact darkMode />)
+
+    await fillValidForm(user)
+    await user.click(screen.getByRole('button', { name: /Send Message/ }))
+    expect(await screen.findByText('Something went wrong. Please try again.')).toBeInTheDocument()
+
+    await user.type(screen.getByLabelText('Your Message'), '!')
+
+    expect(screen.queryByText('Something went wrong. Please try again.')).not.toBeInTheDocument()
+  })
+
   it('silently accepts the honeypot without calling the network', async () => {
     const user = userEvent.setup()
     const Contact = await loadContact()

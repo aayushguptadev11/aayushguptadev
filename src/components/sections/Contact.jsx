@@ -120,7 +120,9 @@ const Contact = ({ darkMode }) => {
             setFormData({ ...formData, [name]: value })
         }
         // Clear error on typing
-        if (errors[name]) setErrors({ ...errors, [name]: '' })
+        if (errors[name] || errors.submit) {
+            setErrors((prev) => ({ ...prev, [name]: '', submit: '' }))
+        }
     }
 
     const handleSubmit = async (e) => {

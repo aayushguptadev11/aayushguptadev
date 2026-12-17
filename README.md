@@ -207,26 +207,27 @@ Root files worth knowing:
 
 | Path | Purpose |
 |------|---------|
-| `vercel.json` | Vercel config: SPA rewrite, security headers + CSP (X-Frame-Options, HSTS, nosniff), immutable cache for `/assets/*` |
+| `vercel.json` | Vercel config: real 404 for unknown paths, security headers + CSP (X-Frame-Options, HSTS, nosniff), immutable cache for `/assets/*` |
+| `404.html` | Vite entry served by Vercel with HTTP 404 for unknown paths; boots the app to show the `NotFound` screen |
 | `public/robots.txt`, `public/sitemap.xml` | Crawler rules and sitemap for `https://www.aayushguptadev.in/` |
 | `.env.example` | Template for the six `VITE_*` environment variables |
 | `report/` | Verification reports + prioritized remediation checklist |
 
 ## 🧪 Code review & remediation
 
-- `report/checklist.md` — every finding mapped to P0–P3 phases with files, fixes, and done-when checks.
-- `report/bug.md` — verification report of the current build plus the issues found (B-1…B-6).
-- `report/issue.md` — browser measurements behind the B-4/B-5 checks.
+- `report/checklist.md` — every finding mapped to P0–P2 phases with files, fixes, and done-when checks.
+- `report/bug.md` — verification report of the current build plus the issues found (BUG-01…BUG-08).
 
-### Remediation status (2026-12-08)
+### Remediation status (updated 2026-12-17)
 
 - **B-1 — certificate images:** closed. The five owner-supplied scans are in place, resized to 1600×900 WebP (206–265 KB each — under the 300 KB target) and verified (every scan reads Ayush Gupta, no distortion, all five modals open and close). `certificationsdata.js` titles/issuers/dates now match the scans (Starverse Academy); `src/test/certificate-metadata.test.js` fails if the labels drift.
 - **B-2 — contact form:** local `.env` has all six `VITE_*` values (2026-12-08) and the validation/error paths are tested; still needs the same values in Vercel (Production + Preview) and a real end-to-end submission (see P0-06 above).
 - **B-2a — social links:** closed. Hero and Footer render the `VITE_GITHUB_URL` / `VITE_LINKEDIN_URL` values from `.env` with no empty `href`; `src/test/social-links.test.jsx` fails if a link is hard-coded or the env is blank.
-- **B-3 — project Code links:** open; needs a public repo URL per project or approval to hide the button.
+- **B-3 — project Code links:** closed (2026-12-17). Each project links to its own public GitHub repo (`HG-Blogs`, `Sift`, `Star-Test-System`), and the button is hidden when a project has no repo URL. `src/test/project-links.test.jsx` and `src/test/project-code-guard.test.jsx` guard both cases.
 - **B-4 — section dead space:** fixed. Only the hero reserves `100svh`, and only from `sm` up (the mobile hero sizes to its content); every other section sizes to content. Page height at 1920×1080 9211 → 7448 px, empty space around sections 240–461 → 160 px.
-- **B-5 — AOS blank content after a jump:** fixed. 300 ms desktop / 150 ms mobile, offset 0, entrance delays capped at 150 ms. A hard jump to y=1500 is fully visible in 525 ms (was 1607 ms), mobile in 335 ms, Testimonials in 533 ms.
+- **B-5 — AOS blank content after a jump:** fixed. 200 ms desktop / 150 ms mobile, offset 0, entrance delays capped at 150 ms. A hard jump to y=1500 is fully visible in 525 ms (was 1607 ms), mobile in 335 ms, Testimonials in 533 ms.
 - **B-6 — back-to-top “not visible”:** verified as not reproducible at 1920×1080 and 390×844 (hidden at scrollY ≤ 300, visible at 1500, top of the hit stack). No code change.
+- **2026-12-17 audit (BUG-01…BUG-08):** BUG-01, BUG-02, BUG-03, BUG-04, BUG-05, BUG-06 and BUG-08 are fixed locally. BUG-07 (commit and push) is on hold per user request; live still serves the old build and does not have the hard 404 yet.
 
 ## ⏳ Pending deployment work
 
@@ -235,15 +236,16 @@ Root files worth knowing:
 Remaining items:
 
 - [x] **P0-04 — Canonical URL / SEO:** `index.html` (`og:url` + canonical), `src/config/`, `public/sitemap.xml`, and `public/robots.txt` use the final domain `https://www.aayushguptadev.in/`. DNS is live; resubmit the sitemap in Google Search Console.
-- [ ] **P0-06 — Contact form credentials:** make sure the SheetDB URL and the three EmailJS keys are set in Vercel (Production + Preview) and test a real submission. Without them the form shows “Contact form is not configured”.
+- [ ] **P0-06 — Contact form credentials:** all six `VITE_*` keys are set in Vercel **Production** (confirmed 2026-12-17) and a real live submit passed on 2026-12-17 (success dialog, SheetDB row saved and then deleted). The six keys are still missing in Vercel **Preview**. Without them the form shows “Contact form is not configured”.
 - [ ] **P2-10 — Contact proxy:** the form still calls SheetDB and EmailJS directly from the browser. Move both behind a serverless function (Vercel Function) before promoting the form widely.
 
 ### Deferred — to be picked up later
 
 These are intentionally postponed; the README only records them so they are not forgotten.
 
-1. **Contact form end-to-end test** — local keys are configured, but a real submission still needs to be tested on the live Vercel site (see P0-06 above). The validation and error-handling paths are tested.
-2. **Remaining low-severity finding (B-3)** — project “Code” links still point at the GitHub profile root. B-1, B-2a, B-4 and B-5 were fixed on 2026-12-08 (measurements above).
+1. **Contact form end-to-end test** — passed on the current live site on 2026-12-17 (success dialog, SheetDB row saved and deleted, EmailJS returned success). Vercel Preview keys are still missing (see P0-06 above). The validation and error-handling paths are tested.
+
+Project “Code” links (B-3 / BUG-01) are fixed: each of the 3 projects links to its own public GitHub repo. B-1, B-2a, B-3, B-4 and B-5 are closed (2026-12-08 and 2026-12-17; measurements above).
 
 ---
 
@@ -298,7 +300,7 @@ vercel --prod
 ```
 
 What `vercel.json` adds on Vercel:
-- SPA rewrite: unknown paths (without a file extension) serve `index.html`; static files and `/assets/*` are served as-is.
+- No SPA rewrite: unknown paths return HTTP 404 and Vercel serves `dist/404.html`, which boots the app and shows the `NotFound` screen. The site has only one page (`/`); sections use hash links.
 - Security headers: `X-Content-Type-Options`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, and a `Content-Security-Policy` that allows Google Fonts, SheetDB, and EmailJS.
 - `Cache-Control: public, max-age=31536000, immutable` for `/assets/*`.
 
@@ -333,7 +335,7 @@ Current DNS setup in GoDaddy:
 - Code splitting with Vite
 - Efficient canvas-based particles (48 desktop / 24 mobile)
 - `requestAnimationFrame` for cursor
-- AOS with `once: true` — animations play once (300 ms desktop / 150 ms mobile, delays capped at 150 ms so a jump does not land on blank content)
+- AOS with `once: true` — animations play once (200 ms desktop / 150 ms mobile, delays capped at 150 ms so a jump does not land on blank content)
 - Only the hero reserves `100svh`, and only from `sm` up; the mobile hero and all other sections size to their content, so tall screens do not get large empty bands between sections
 
 ---

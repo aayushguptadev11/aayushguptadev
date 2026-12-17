@@ -1,6 +1,9 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+
+const htmlEntry = (file) => fileURLToPath(new URL(`./${file}`, import.meta.url))
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -13,9 +16,15 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      // 404.html is served by Vercel with HTTP 404 for unknown paths and boots
+      // the same app, which renders the NotFound screen.
+      input: {
+        index: htmlEntry('index.html'),
+        404: htmlEntry('404.html'),
+      },
       output: {
         // Long-cacheable vendor chunks: each library lands in its own file so
-        // repeat visits only re-download app code, and the browser parses
+        // repeat visits only re-download app code, and the browser parses
         // several smaller files in parallel instead of one 388 KB bundle.
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined

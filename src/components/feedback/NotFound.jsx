@@ -1,15 +1,24 @@
+import { useEffect } from 'react'
 import PropTypes from 'prop-types'
 import { NOT_FOUND } from '../../config/errors.js'
 import { PROFILE } from '../../config/profile.js'
 
 /**
- * 404 page for unknown paths. The Vercel SPA rewrite serves index.html, so the
+ * 404 page for unknown paths. Vercel serves 404.html with HTTP 404, and the
  * app decides whether to render the real content or this page client-side.
  *
  * @param {Object} props
  * @param {boolean} props.darkMode - Whether dark mode is active
  */
 const NotFound = ({ darkMode }) => {
+    useEffect(() => {
+        const previousTitle = document.title
+        document.title = 'Page not found | Ayush Gupta'
+        return () => {
+            document.title = previousTitle
+        }
+    }, [])
+
     const basePath = import.meta.env.BASE_URL.replace(/\/$/, '')
     const homePath = `${basePath}/`
 

@@ -225,20 +225,22 @@ const Projects = ({ darkMode }) => {
                                 </div>
 
                                 <div className='mt-auto flex gap-2.5'>
-                                    <a
-                                        href={project.github}
-                                        target='_blank'
-                                        rel='noopener noreferrer'
-                                        onClick={(e) => e.stopPropagation()}
-                                        className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5
-                                        rounded-xl border px-3 text-sm font-semibold
-                                        transition-all duration-300 hover:-translate-y-0.5
-                                        ${darkMode
-                                            ? 'border-white/10 bg-white/5 text-gray-100 hover:border-blue-400/50 hover:bg-white/10'
-                                            : 'border-gray-900/10 bg-gray-50 text-gray-700 hover:border-blue-400 hover:bg-blue-50'}`}>
-                                        <FaGithub className='text-base' />
-                                        <span>{PROJECTS_SECTION.codeLabel}</span>
-                                    </a>
+                                    {project.github && (
+                                        <a
+                                            href={project.github}
+                                            target='_blank'
+                                            rel='noopener noreferrer'
+                                            onClick={(e) => e.stopPropagation()}
+                                            className={`inline-flex min-h-11 flex-1 items-center justify-center gap-1.5
+                                            rounded-xl border px-3 text-sm font-semibold
+                                            transition-all duration-300 hover:-translate-y-0.5
+                                            ${darkMode
+                                                ? 'border-white/10 bg-white/5 text-gray-100 hover:border-blue-400/50 hover:bg-white/10'
+                                                : 'border-gray-900/10 bg-gray-50 text-gray-700 hover:border-blue-400 hover:bg-blue-50'}`}>
+                                            <FaGithub className='text-base' />
+                                            <span>{PROJECTS_SECTION.codeLabel}</span>
+                                        </a>
+                                    )}
 
                                     {/* Demo  */}
                                     <a
@@ -317,7 +319,7 @@ const Projects = ({ darkMode }) => {
                             data-aos='zoom-in'
                             data-aos-delay='100'
                         >
-                            <span>{showAll ? PROJECTS_SECTION.showLessLabel : PROJECTS_SECTION.viewAllLabel(filteredProjects.length)}</span>
+                            <span>{showAll ? PROJECTS_SECTION.showLessLabel : PROJECTS_SECTION.viewAllLabel(filteredProjects.length - visibleProjects.length)}</span>
                             <ChevronDown
                                 className={`w-4 h-4 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`}
                             />

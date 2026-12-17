@@ -436,7 +436,9 @@ const Certifications = ({ darkMode }) => {
                 {CERTIFICATIONS.length > INITIAL_COUNT && (
                     <div className='text-center' data-aos='fade-up' data-aos-delay='100'>
                         <motion.button
+                            type='button'
                             onClick={() => setShowAll(!showAll)}
+                            aria-expanded={showAll}
                             whileHover={{ scale: 1.04 }}
                             whileTap={{ scale: 0.97 }}
                             className='inline-flex items-center gap-2 px-6 min-h-12
@@ -446,7 +448,7 @@ const Certifications = ({ darkMode }) => {
                             transition-all duration-300 cursor-pointer'
                         >
                             <Award className='w-4 h-4' />
-                            <span>{showAll ? CERTIFICATIONS_SECTION.showLessLabel : CERTIFICATIONS_SECTION.viewAllLabel(CERTIFICATIONS.length)}</span>
+                            <span>{showAll ? CERTIFICATIONS_SECTION.showLessLabel : CERTIFICATIONS_SECTION.viewAllLabel(CERTIFICATIONS.length - visibleCerts.length)}</span>
                             <ChevronDown
                                 className={`w-4 h-4 transition-transform duration-300
                                 ${showAll ? 'rotate-180' : ''}`}
