@@ -1,7 +1,7 @@
 // Footer Content
 export const FOOTER_CONTENT = {
-  brand: 'Portfolio',
-  brandSuffix: '. ',
+  brand: 'Ayush',
+  brandSuffix: '.',
   quickLinksTitle: 'Quick Links',
   getInTouchTitle: 'Get In Touch',
   hireMe: 'Hire Me',

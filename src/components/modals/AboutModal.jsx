@@ -161,28 +161,33 @@ const AboutModal = ({ isOpen, onClose, darkMode }) => {
                 <X className='w-4 h-4 text-white' />
               </button>
 
-              {/* Header Content: Image + Name/Tagline */}
-              <div className='relative flex flex-col sm:flex-row items-center sm:items-start gap-3 sm:gap-5 p-4 sm:p-6 text-center sm:text-left'>
-                <div className='w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-4 border-white shadow-lg shrink-0'>
-                  <img
-                    src={about}
-                    alt={`Portrait of ${data.name}`}
-                    width={600}
-                    height={600}
-                    className='w-full h-full object-cover'
-                  />
+              {/* Header Content: Image left + Name/Title right on mobile, original layout on desktop */}
+              <div className='relative p-4 sm:p-6'>
+                <div className='flex flex-row items-center sm:items-start gap-3 sm:gap-5 text-left'>
+                  <div className='w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-4 border-white shadow-lg shrink-0'>
+                    <img
+                      src={about}
+                      alt={`Portrait of ${data.name}`}
+                      width={600}
+                      height={600}
+                      className='w-full h-full object-cover'
+                    />
+                  </div>
+                  <div className='flex flex-col justify-center items-start min-w-0 px-2 flex-1'>
+                    <h2 id={titleId} className='text-xl sm:text-2xl font-bold text-white truncate w-full'>
+                      {data.name}
+                    </h2>
+                    <p className='text-white/90 font-semibold text-sm sm:text-base mt-0.5 w-full'>
+                      {data.title}
+                    </p>
+                    <p className='hidden sm:block text-white/70 text-sm mt-1 italic w-full whitespace-normal'>
+                      {data.tagline}
+                    </p>
+                  </div>
                 </div>
-                <div className='flex flex-col justify-center items-center sm:items-start min-w-0 px-2'>
-                  <h2 id={titleId} className='text-xl sm:text-2xl font-bold text-white truncate w-full'>
-                    {data.name}
-                  </h2>
-                  <p className='text-white/90 font-semibold text-sm sm:text-base mt-0.5 w-full'>
-                    {data.title}
-                  </p>
-                  <p className='text-white/70 text-xs sm:text-sm mt-1 italic w-full whitespace-normal'>
-                    {data.tagline}
-                  </p>
-                </div>
+                <p className='sm:hidden text-white/70 text-xs mt-3 italic px-2 whitespace-normal text-left'>
+                  {data.tagline}
+                </p>
               </div>
             </div>
 

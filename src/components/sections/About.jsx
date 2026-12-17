@@ -44,7 +44,7 @@ const About = ({ darkMode }) => {
                 </h2>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2
-            gap-8 sm:gap-12 items-center">
+            gap-5 sm:gap-12 items-center">
                 <figure
                     data-aos='fade-up'
                     data-aos-delay='100'
@@ -87,7 +87,7 @@ const About = ({ darkMode }) => {
                         ))}
                     </p>
                     <div
-                        className='flex flex-wrap justify-start
+                        className='flex flex-wrap justify-evenly sm:justify-start
                         gap-4 sm:gap-6 lg:gap-8 mb-6 sm:mb-8'>
                         {STATS.map((stat, index) => (
                             <div

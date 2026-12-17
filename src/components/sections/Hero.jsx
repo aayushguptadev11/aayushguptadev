@@ -79,7 +79,7 @@ const Hero = ({ darkMode }) => {
     const theme = darkMode ? darkTheme : lightTheme;
 
     return (
-        <div className='relative overflow-hidden min-h-[100svh] flex flex-col'>
+        <div className='relative overflow-hidden sm:min-h-[100svh] flex flex-col'>
             <Particles darkMode={darkMode} />
             {/* No data-aos above the fold — AOS hides elements until JS runs, which
                 delays the LCP element. Hero paints immediately instead. */}
@@ -91,7 +91,7 @@ const Hero = ({ darkMode }) => {
                     Desktop grid: icons + text in left column, image in right column. */}
                 <div className='w-full max-w-7xl mx-auto grid grid-cols-[auto_1fr] lg:grid-cols-2
                 items-center gap-x-4 sm:gap-x-6 gap-y-5 sm:gap-y-6 px-4 sm:px-6 lg:px-8
-                pt-24 pb-28 sm:pt-28 sm:pb-32 lg:py-24'>
+                pt-32 pb-10 sm:pb-32 lg:py-24'>
                     <div className='col-start-1 row-start-1 lg:col-start-1 lg:row-start-1
                         flex flex-col lg:flex-row items-center lg:justify-start
                         gap-4 sm:gap-6 justify-self-center lg:justify-self-start'>

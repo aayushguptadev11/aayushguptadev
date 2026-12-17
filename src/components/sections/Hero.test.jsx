@@ -6,9 +6,24 @@ import Hero from './Hero'
 vi.mock('../ui/Particles', () => ({ default: () => null }))
 
 describe('hero layout', () => {
-  it('reserves at least one small-viewport height', () => {
+  it('sizes to its content on mobile and only reserves a viewport from sm up', () => {
     const { container } = render(<Hero darkMode />)
-    expect(container.firstElementChild).toHaveClass('min-h-[100svh]')
+    expect(container.firstElementChild).toHaveClass('sm:min-h-[100svh]')
+    expect(container.firstElementChild).not.toHaveClass('min-h-[100svh]')
+  })
+
+  it('leaves room below the fixed navbar on mobile so the Hi sticker does not overlap it', () => {
+    const { container } = render(<Hero darkMode />)
+    const grid = container.querySelector('#home > div')
+    expect(grid).toHaveClass('pt-32')
+    expect(grid).not.toHaveClass('pt-24')
+  })
+
+  it('uses the same compact mobile bottom spacing as the other sections', () => {
+    const { container } = render(<Hero darkMode />)
+    const grid = container.querySelector('#home > div')
+    expect(grid).toHaveClass('pb-10')
+    expect(grid).not.toHaveClass('pb-28')
   })
 
   it('anchors the Hi sticker past the illustration left edge, clear of the color wheel', () => {

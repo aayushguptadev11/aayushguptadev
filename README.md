@@ -224,7 +224,7 @@ Root files worth knowing:
 - **B-2 — contact form:** local `.env` has all six `VITE_*` values (2026-12-08) and the validation/error paths are tested; still needs the same values in Vercel (Production + Preview) and a real end-to-end submission (see P0-06 above).
 - **B-2a — social links:** closed. Hero and Footer render the `VITE_GITHUB_URL` / `VITE_LINKEDIN_URL` values from `.env` with no empty `href`; `src/test/social-links.test.jsx` fails if a link is hard-coded or the env is blank.
 - **B-3 — project Code links:** open; needs a public repo URL per project or approval to hide the button.
-- **B-4 — section dead space:** fixed. Only the hero keeps `100svh`; every other section sizes to content. Page height at 1920×1080 9211 → 7448 px, empty space around sections 240–461 → 160 px.
+- **B-4 — section dead space:** fixed. Only the hero reserves `100svh`, and only from `sm` up (the mobile hero sizes to its content); every other section sizes to content. Page height at 1920×1080 9211 → 7448 px, empty space around sections 240–461 → 160 px.
 - **B-5 — AOS blank content after a jump:** fixed. 300 ms desktop / 150 ms mobile, offset 0, entrance delays capped at 150 ms. A hard jump to y=1500 is fully visible in 525 ms (was 1607 ms), mobile in 335 ms, Testimonials in 533 ms.
 - **B-6 — back-to-top “not visible”:** verified as not reproducible at 1920×1080 and 390×844 (hidden at scrollY ≤ 300, visible at 1500, top of the hit stack). No code change.
 
@@ -334,7 +334,7 @@ Current DNS setup in GoDaddy:
 - Efficient canvas-based particles (48 desktop / 24 mobile)
 - `requestAnimationFrame` for cursor
 - AOS with `once: true` — animations play once (300 ms desktop / 150 ms mobile, delays capped at 150 ms so a jump does not land on blank content)
-- Only the hero reserves `100svh`; the other sections size to their content, so tall screens do not get large empty bands between sections
+- Only the hero reserves `100svh`, and only from `sm` up; the mobile hero and all other sections size to their content, so tall screens do not get large empty bands between sections
 
 ---
 

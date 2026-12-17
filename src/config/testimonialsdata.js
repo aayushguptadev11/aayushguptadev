@@ -70,3 +70,4 @@ export const TESTIMONIALS_SECTION = {
   subtitle: "Feedback from teammates, mentors, and collaborators who I've worked with.",
   swipeHint: 'Swipe left or right to navigate',
 }
+

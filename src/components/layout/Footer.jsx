@@ -11,7 +11,7 @@ import { PROFILE } from '../../config/profile.js'
  * Footer Component
  * Brand info, quick links, and contact CTA.
  * Mobile: single column, no nav links.
- * Desktop: 3-column with 2-col nav links.
+ * Desktop: 4 columns — brand, two Quick Links columns of four links each, contact CTA.
  */
 const Footer = ({ darkMode }) => {
     const currentYear = new Date().getFullYear()
@@ -37,13 +37,13 @@ const Footer = ({ darkMode }) => {
 
             <div className='w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6'>
                 {/* Grid */}
-                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-6 mb-10'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 mb-10 items-start'>
 
                     {/* Column 1: Brand */}
                     <div className='col-span-1 sm:col-span-2 lg:col-span-1 text-center lg:text-left'>
                         <h3 className='text-2xl font-bold mb-3'>
-                            <span className='text-blue-500'>{FOOTER_CONTENT.brand}</span>
-                            <span style={{ color: darkMode ? 'white' : '#1f2937' }}>{FOOTER_CONTENT.brandSuffix}</span>
+                            <span style={{ color: darkMode ? 'white' : '#1f2937' }}>{FOOTER_CONTENT.brand}</span>{' '}
+                            <span className='text-blue-500'>{FOOTER_CONTENT.brandSuffix}</span>
                         </h3>
                         <p
                             className='text-sm mb-4 max-w-xs mx-auto lg:mx-0'
@@ -77,16 +77,16 @@ const Footer = ({ darkMode }) => {
                         </div>
                     </div>
 
-                    {/* Column 2: Nav Links — hidden on mobile, 2 cols on desktop */}
-                    <div className='hidden sm:flex col-span-1 sm:col-span-2 lg:col-span-1 flex-col items-center lg:items-start'>
+                    {/* Column 2: Quick Links (first 4) — hidden on mobile */}
+                    <div className='hidden sm:flex col-span-1 flex-col items-center lg:items-start'>
                         <h4
                             className='text-sm font-semibold uppercase tracking-wider mb-4 text-center lg:text-left'
                             style={{ color: darkMode ? 'white' : '#1f2937' }}
                         >
                             {FOOTER_CONTENT.quickLinksTitle}
                         </h4>
-                        <div className='grid grid-cols-2 gap-x-8 gap-y-2'>
-                            {navLinks.map((link) => (
+                        <div className='flex flex-col items-center lg:items-start gap-y-2'>
+                            {navLinks.slice(0, 4).map((link) => (
                                 <a
                                     key={link.name}
                                     href={link.href}
@@ -100,7 +100,30 @@ const Footer = ({ darkMode }) => {
                         </div>
                     </div>
 
-                    {/* Column 3: Contact + CTA — visible on all screens */}
+                    {/* Column 3: Quick Links (last 4) — hidden on mobile */}
+                    <div className='hidden sm:flex col-span-1 flex-col items-center lg:items-start'>
+                        <h4
+                            className='text-sm font-semibold uppercase tracking-wider mb-4 text-center lg:text-left'
+                            style={{ color: darkMode ? 'white' : '#1f2937' }}
+                        >
+                            {FOOTER_CONTENT.quickLinksTitle}
+                        </h4>
+                        <div className='flex flex-col items-center lg:items-start gap-y-2'>
+                            {navLinks.slice(4).map((link) => (
+                                <a
+                                    key={link.name}
+                                    href={link.href}
+                                    className='text-sm transition-all duration-300
+                                    hover:text-blue-500 hover:pl-1 block text-center lg:text-left'
+                                    style={{ color: darkMode ? '#9ca3af' : '#6b7280' }}
+                                >
+                                    <span className='text-blue-500 mr-1' aria-hidden='true'>›</span>{link.name}
+                                </a>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Column 4: Contact + CTA — visible on all screens */}
                     <div className='col-span-1 sm:col-span-2 lg:col-span-1 text-center lg:text-left mt-4 lg:mt-0'>
                         <h4
                             className='text-sm font-semibold uppercase tracking-wider mb-4'
