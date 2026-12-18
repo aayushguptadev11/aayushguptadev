@@ -2,13 +2,13 @@
 
 - **Project:** aayushguptadev (React 19 + Vite 8 + Tailwind CSS 4 portfolio)
 - **Review date:** 2026-12-16
-- **Last updated:** 2026-12-17 (BUG-04, BUG-05, BUG-06, BUG-08 resolved locally; live contact form test passed; changes not pushed yet)
+- **Last updated:** 2026-12-18 (mobile headed-browser QA in dark + light mode; BUG-09 and BUG-10 added)
 - **Reviewed against:** working tree (`src/`, `public/`, `index.html`, config files) and live site `https://www.aayushguptadev.in/`
 - **Run mode:** local dev server (`npm run dev`), production preview (`npm run preview`), and live Vercel deployment (headed Chrome)
 
-**Status summary:** 7 issues resolved (BUG-01, BUG-02, BUG-03, BUG-04, BUG-05, BUG-06, BUG-08). 1 issue open: 1 High (BUG-07).
+**Status summary:** 7 issues resolved (BUG-01, BUG-02, BUG-03, BUG-04, BUG-05, BUG-06, BUG-08). 3 issues open: 1 High (BUG-07), 1 Medium (BUG-09), 1 Low (BUG-10).
 
-**Production verdict (2026-12-17):** Code fixes for BUG-01, BUG-03, BUG-04, BUG-05, BUG-06 and BUG-08 are ready. Only BUG-07 (push `main`, not done per user request) blocks going live.
+**Production verdict (2026-12-18):** Code fixes for BUG-01, BUG-03, BUG-04, BUG-05, BUG-06 and BUG-08 are ready. BUG-07 (push `main`, not done per user request) blocks going live. BUG-09 (mobile hero overlap) is P1 and BUG-10 (Resume PDF content) is P2; neither blocks the deploy, but BUG-09 should be fixed in or right after the next deploy.
 
 ---
 
@@ -33,6 +33,8 @@
 | Env files (2026-12-17) | `sed` key names of `.env`, `git check-ignore .env`, `git ls-files` | Pass — all 6 `VITE_*` keys set, `.env` ignored and untracked; `.env.example` still has `[TEMPLATE]` (BUG-08) |
 
 > **Update after `.env` was added:** the 4 `[Portfolio] Missing env variable` console warnings no longer appear. Contact form and social links are now active. Details in BUG-02 below.
+>
+> **Latest state:** the last automated run (2026-12-17) passed 39 test files / 100 tests, lint 0 errors, and build OK. The 2026-12-18 mobile QA was a browser-only pass with no code changes.
 
 ---
 
@@ -67,6 +69,17 @@
 **Screenshots reviewed (mobile):** Hero, open mobile menu, Projects, Contact, footer, Certifications modal at 390×844; Certifications at 360 and 320; Certifications/Testimonials at 768.
 
 ---
+
+## 1b. Mobile QA — 2026-12-18 (headed Chrome, iPhone 14 390×844, fresh project)
+
+**Run mode:** `npm run dev` (`http://127.0.0.1:5173/`), headed Chrome via `agent-browser`, device emulation "iPhone 14" (390×844, touch, DPR 3), localStorage cleared before the first load. Dark mode is the default, then the theme was switched to light and the full pass repeated.
+
+**Checked in dark and light mode:** initial load, hero, mobile menu (open, 9 links, focus trap, scroll lock, `inert`, Escape, focus restore, menu link navigation), project filters (All / Full Stack / Frontend / Backend), Project modal + nested Coming Soon modal (Escape closes only the top dialog, focus restore), About modal, Resume modal, Certifications "View All (2)" → 5 cards / "Show Less", Certificate modal (image loads, arrows, ArrowLeft/Right keys, Escape), Testimonials (dots, pause/play, autoplay, touch swipe left/right), Contact form validation (empty fields, invalid email, invalid 5-digit phone), back-to-top button, scroll progress bar, theme persistence after reload, theme-color meta, Footer links and social links, broken images, console errors, network failures, horizontal overflow.
+- No broken images (23/23 loaded), no console errors, no errors, all network responses 200/304.
+- No horizontal overflow at 390×844, 360×800, 320×568, 430×932, 768×1024.
+- Project "Code" links point to the 3 correct GitHub repos; "Demo" opens Coming Soon.
+- Contact form client-side validation works. A real SheetDB/EmailJS submit was NOT sent from this run to avoid adding fake production data (previous live submit passed on 2026-12-17).
+- Screenshots: `report/mobile-test/screenshots/`.
 
 ## 2. Issues Found
 
@@ -232,6 +245,42 @@
 
 ---
 
+### BUG-09 — Open — Hero "SCROLL" indicator overlaps the "Contact Me" button on mobile
+
+**Where:** `src/components/sections/Hero.jsx` (scroll indicator, `absolute bottom-8 left-1/2`)
+
+**What happens (mobile, headed Chrome, iPhone 14 390×844, 2026-12-18):**
+- The "SCROLL" indicator is positioned `absolute bottom-8` in the hero.
+- The "Contact Me" button spans y 687–739 px and the SCROLL link spans y 706.7–746.7 px (x 150–240). They overlap by about 32 px.
+- Visually the "SCROLL" text and mouse icon sit on top of the bottom border and text of the "Contact Me" button (screenshot `report/mobile-test/screenshots/01-hero-dark.jpg`).
+
+**Expected:** The scroll indicator must not overlap hero buttons on mobile. Give the hero enough bottom padding or hide/reposition the indicator on small screens.
+
+**Impact:** The indicator also blocks pointer/touch taps. A click on the middle of "Contact Me" fails with `covered by <a.absolute.bottom-8 inside section#home>`, so a real user cannot tap the centre of the button.
+
+**Suggested fix:** Add bottom padding to the hero content on mobile (e.g. `pb-20`) or hide the SCROLL indicator below `sm`.
+
+**Extra measurements (2026-12-18):** overlap is 32 px at 390×844 and 430×932 (phones where the hero fits in the first screen); no overlap at 360×800 and 320×568 because the hero is taller than the viewport and the indicator is hidden.
+
+---
+
+### BUG-10 — Open — Resume PDF content does not match the portfolio
+
+**Where:** `src/assets/pdf/Resume.pdf` (shown in `ResumeModal`)
+
+**What happens (mobile, headed Chrome, iPhone 14 390×844, 2026-12-18):**
+- The Resume PDF shows the email `aayushgupta1234@gmail.com`, while the Contact section and Footer show `aayushguptadev@zohomail.in`.
+- The Resume lists "Fullstack Web Development Intern — Unified Mentor Pvt. Ltd. — Jun 2024 - Present". The About modal lists "Full Stack Development Intern — Unified Mentor — 3-Month Virtual Internship" and does not list ExpertsofDeals, which the hero/About text says is the current role.
+- The Resume lists projects "Star Test System" and "Merit Tracker System"; the portfolio shows HG Blogs, Sift and Star Test System (no Merit Tracker System).
+
+**Expected:** The Resume PDF should match the current site data: contact email, current role/experience, and the 3 current projects.
+
+**Suggested fix:** Regenerate `Resume.pdf` from the current profile data and re-check the PDF in the Resume modal.
+
+**Evidence:** `report/mobile-test/screenshots/32-resume-modal-light.jpg`.
+
+---
+
 ## 3. Verified Working (No Issue Found)
 
 - Dark/light theme toggle, meta `theme-color` update, and persistence after reload.
@@ -250,6 +299,7 @@
 - No broken images.
 - Contact form end-to-end (after `.env` fix): success dialog, SheetDB row saved, EmailJS email sent, form reset, cooldown, no console errors.
 - `overflow`/scroll-to-top button appears after scrolling and disappears near top (code path checked; button present at bottom scroll).
+- Mobile headed Chrome QA (2026-12-18, dark + light mode, 390×844): all sections, mobile menu, project filters, all modals, certificate viewer, testimonial dots/pause/play/autoplay/touch swipe, contact validation, theme persistence, footer/social links, 23/23 images, 0 console errors, 0 network errors, no horizontal overflow at 390, 360, 320, 430 and 768 widths.
 
 ---
 
@@ -257,10 +307,10 @@
 
 - ~~Real contact form submission to SheetDB / EmailJS~~ — now verified locally (see Checks Run and BUG-02).
 - ~~Production deployment headers/rewrite behavior on actual Vercel hosting~~ — verified on https://www.aayushguptadev.in/ on 2026-12-16 (SPA rewrite, security headers, asset cache).
-- Production environment variables on Vercel: a real live form submission is still untested. On 2026-12-17 the live form rendered correctly with no "not configured" message and no console warnings, but no test data was sent.
-- Real touch swipe gesture on the Testimonials carousel (only dot clicks were tested on mobile).
+- Production environment variables on Vercel: a real live form submission passed on 2026-12-17 (success dialog, SheetDB row saved and deleted, EmailJS returned success). Vercel **Preview** keys and a real Preview submission are still untested.
+- Touch swipe on the Testimonials carousel was tested with synthetic `TouchEvent` input in Chrome device emulation (left and right both change the slide); a real finger swipe on a physical phone was not tested.
 - Real screen reader testing (ARIA/inert behavior checked via DOM and automated tests only).
-- Visual review covers the checked viewports only (desktop top view; mobile screenshots of Hero, menu, Projects, Contact, footer, Certifications, Testimonials); no full-page pixel review of every section at every breakpoint.
+- Visual review covers the checked viewports only (desktop checks 2026-12-17; mobile 390×844 sections and modals in dark and light mode 2026-12-18); no physical-device test and no full-page pixel review at every breakpoint.
 
 ---
 
@@ -270,6 +320,10 @@
 1. **BUG-07** (High) — user asked to wait: do not commit or push yet. When approved, commit, push `main` to `origin`, and verify the live bundle hash matches `dist/index.html`. After deploy, check that an unknown path returns HTTP 404 with the 404 title.
 
 **P1 — Before or right after deploy**
-2. **BUG-02 follow-up** — Production keys are set and the live submit test passed on 2026-12-17. Add the six keys to Vercel Preview.
+2. **BUG-09** (Medium) — Hero SCROLL indicator overlaps and blocks the center of the "Contact Me" button on tall phones (e.g. 390×844, 430×932).
+3. **BUG-02 follow-up** — Production keys are set and the live submit test passed on 2026-12-17. Add the six keys to Vercel Preview.
+
+**P2 — Content polish**
+4. **BUG-10** (Low) — Resume PDF shows an old email, old experience text and a project that is no longer on the site.
 
 **Resolved:** BUG-01, BUG-02, BUG-03, BUG-04, BUG-05, BUG-06, BUG-08.
