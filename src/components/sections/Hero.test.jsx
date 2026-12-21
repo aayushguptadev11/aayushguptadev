@@ -42,6 +42,13 @@ describe('hero layout', () => {
     expect(hint.querySelector('svg')).not.toBeNull()
   })
 
+  it('hides the scroll hint below sm so it cannot cover the Contact Me button on phones', () => {
+    const { container } = render(<Hero darkMode />)
+    const hint = container.querySelector('a[href="#about"]')
+    expect(hint).toHaveClass('hidden', 'sm:inline-flex')
+    expect(hint).not.toHaveClass('inline-flex')
+  })
+
   it('hides the scroll hint when the hero is taller than the viewport', async () => {
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(900)
     const originalHeight = window.innerHeight

@@ -1,88 +1,54 @@
-# Fix Checklist — `report/bug.md`
+# Pending Work Checklist
 
-Use this file to track fixes. Details and evidence for every bug are in `report/bug.md`.
-Mark a task only after its "Done when" check passes.
+This file tracks only the work that is still open. Resolved items were removed on 2026-12-21.
+Details and evidence for every open issue are in `report/bug.md`.
 
-**Source:** `report/bug.md` (last updated 2026-12-18)
+**Source:** `report/bug.md` (last updated 2026-12-21)
 **Project:** aayushguptadev (React 19 + Vite 8 + Tailwind CSS 4 portfolio)
 **Run mode:** local dev (`npm run dev`), production preview (`npm run preview`), and live Vercel deployment
 
-**Current status (2026-12-18):**
+**Current status (2026-12-21):**
 
-| Priority | Bug / task | Severity | Status |
+| Priority | Task | Severity | Status |
 |---|---|---|---|
-| P0 | BUG-07 — push local `main`, live serves old build | High | Open |
-| P1 | BUG-09 — Hero SCROLL indicator overlaps Contact Me button | Medium | Open |
-| P1 | BUG-02 follow-up — Vercel Preview env keys | Medium | Partial (Production done) |
-| P2 | BUG-10 — Resume PDF content out of date | Low | Open |
-| Resolved | BUG-01, BUG-02 (local), BUG-03, BUG-04, BUG-05, BUG-06, BUG-08 | — | Done |
+| P1 | BUG-09 follow-up — push local hero scroll-hint fix and verify on live | Medium | Pending (fix done locally, not pushed) |
+| P1 | BUG-02 follow-up — Vercel Preview env keys | Medium | Pending (Vercel dashboard) |
+| P2 | BUG-10 — Resume PDF content out of date | Low | Pending (user will update) |
+| P2 | P2-10 — Contact proxy (SheetDB + EmailJS behind a serverless function) | Low | Pending (deferred) |
 
 **Rules**
-- Do not push `main` until all P0 tasks are `[x]`.
-- After a push, Vercel deploys automatically. Check the live site after deploy.
-- Run `npm run build`, `npm run lint`, and `npm test` before you mark the final task.
-- Do not commit or push unless the user approves (BUG-07 is on hold).
+- Do not commit or push unless the user approves.
+- After a push, Vercel deploys automatically. Check the live site after the deploy.
+- Run `npm run build`, `npm run lint`, and `npm test` before you mark a deploy task done.
 
 ---
 
-## Phase 0 — P0 Blockers (fix before going live)
+## Phase 1 — P1
 
-### [ ] BUG-07 — Push local commits so live gets the current build (High)
+### [ ] BUG-09 follow-up — Push the local hero scroll-hint fix and verify on live (Medium)
 
-**Where:** git state (`main` is ahead of `origin/main`) and Vercel deployment.
+**Where:** working tree (`src/components/sections/Hero.jsx`, `src/components/sections/Hero.test.jsx`, `report/` docs), git, live Vercel site.
 
-**Important points:**
-- Read this first: the live site `https://www.aayushguptadev.in/` still serves the old build (old projects, old resume, old footer).
-- Unpushed commits at review time: `49b95bf` (project details update) and `dce272f` (mobile design update).
-- Live HTML loaded `assets/index-D_F-XdMu.js`; local `npm run build` emitted `assets/index-uKNfviHY.js`.
-- BUG-05 code (hard 404 + 404 title) is ready locally but not live yet. It will go live with this push.
-- Optional: finish BUG-09 (Phase 1) before pushing so the mobile hero fix goes out in the same deploy.
-- User approval is required before any commit or push.
+**Current state (2026-12-21):**
+- Fix is done locally but not committed or pushed: the scroll hint link in `Hero.jsx` is `hidden sm:inline-flex` (was `inline-flex`), so it is hidden below `sm` (640 px) and cannot cover "Contact Me" on phones. The mobile hero keeps its `pb-10` spacing.
+- Test added in `Hero.test.jsx`; full suite passes (44 files, 110 tests); `npm run lint` has 0 errors.
+- Local dev in Chrome (agent-browser): at 390×844 and 430×932 (dark + light) the hint has `display: none`, the hit test at the centre of "Contact Me" returns the link, and there is no horizontal overflow. At 360×800 and 320×568 the hint is absent; the button gets the hit after scrolling into view. At 1280×900 the hint still shows (`display: flex`).
+- Live still has the old build: at 390×844 the hint has `display: flex`.
 
 **Tasks:**
-- [ ] Confirm the user approves the push.
+- [ ] Confirm the user approves the commit and push.
 - [ ] Run `npm run build`, `npm run lint`, and `npm test`. All must pass.
-- [ ] Run `git status -sb` and `git log origin/main..main --oneline`. Confirm the commits to push.
-- [ ] Run `git push origin main`.
+- [ ] Commit the local changes and run `git push origin main`.
 - [ ] Wait for the Vercel deploy to finish (green).
 - [ ] Compare the JS bundle hash in live HTML with `dist/index.html`.
-- [ ] Open an unknown path (for example `/does-not-exist`): live must return HTTP 404 and show the 404 title.
-- [ ] Check the live site on desktop and mobile in light and dark mode: 0 console errors.
+- [ ] On live at 390×844 and 430×932 (dark and light): hint has `display: none`, tap at the centre of "Contact Me" hits the link, no horizontal overflow.
+- [ ] On live at 1280×900: hint still shows and the button works.
 
 **Done when:**
 - `git status -sb` shows `main...origin/main` with no "ahead".
 - Live bundle hash matches `dist/index.html`.
-- Live shows 3 projects and the current `Resume.pdf`.
-- Unknown path returns HTTP 404 with title `Page not found | Ayush Gupta`.
-- Live desktop and mobile load with 0 console errors.
-
----
-
-## Phase 1 — P1 Before or right after deploy
-
-### [ ] BUG-09 — Fix Hero SCROLL indicator overlapping "Contact Me" on mobile (Medium)
-
-**Where:** `src/components/sections/Hero.jsx` (scroll indicator: `absolute bottom-8 left-1/2`).
-
-**Important points:**
-- On tall phones the hero fits in the first screen, so the SCROLL hint shows.
-- At 390×844 and 430×932 the indicator overlaps the "Contact Me" button by 32 px.
-- Measured boxes at 390×844: button y 687–739, SCROLL link y 706.7–746.7 (x 150–240).
-- The indicator also blocks taps. Tapping the centre of "Contact Me" fails with `covered by <a.absolute.bottom-8 inside section#home>`.
-- At 360×800 and 320×568 the hero is taller than the viewport, so the hint is hidden and there is no overlap.
-- Evidence: `report/mobile-test/screenshots/01-hero-dark.jpg` and `20-hero-light.jpg`.
-
-**Tasks:**
-- [ ] Add bottom padding to the mobile hero content (for example `pb-20`) so the button clears the indicator, OR hide the SCROLL indicator below `sm`.
-- [ ] If the hero becomes taller than the viewport after the fix, confirm `showScrollHint` hides the indicator as designed.
-- [ ] Add or update a test in `src/components/sections/Hero.test.jsx` for the mobile safe layout (or the hidden hint below `sm`).
-- [ ] Check both dark and light mode at 390×844 and 430×932.
-
-**Done when:**
-- No overlap between the SCROLL indicator and the "Contact Me" button at 390×844 and 430×932.
-- A tap on the centre of "Contact Me" is received by the button (no "covered by" error).
-- 360×800 and 320×568 still have no overlap and no horizontal overflow.
-- Tests pass.
+- Live mobile checks pass at 390×844 and 430×932 (dark + light); desktop hint still works.
+- 0 console errors on live.
 
 ### [ ] BUG-02 follow-up — Add the six `VITE_*` keys to Vercel Preview (Medium)
 
@@ -110,7 +76,7 @@ Mark a task only after its "Done when" check passes.
 
 ---
 
-## Phase 2 — P2 Content polish (can wait)
+## Phase 2 — P2
 
 ### [ ] BUG-10 — Update the Resume PDF to match the portfolio (Low)
 
@@ -122,6 +88,7 @@ Mark a task only after its "Done when" check passes.
 - About modal says "Full Stack Development Intern — Unified Mentor — 3-Month Virtual Internship" and does not list ExpertsofDeals as the current role.
 - Resume projects: "Star Test System" and "Merit Tracker System". Site projects: HG Blogs, Sift, Star Test System (no Merit Tracker).
 - The Resume must use the same profile data as the site.
+- The user will update this PDF later.
 - Evidence: `report/mobile-test/screenshots/32-resume-modal-light.jpg`.
 
 **Tasks:**
@@ -136,56 +103,30 @@ Mark a task only after its "Done when" check passes.
 - Experience and projects match the site data.
 - The Resume modal shows the new PDF in dark and light mode; the Download link returns 200.
 
----
+### [ ] P2-10 — Contact proxy: move SheetDB and EmailJS behind a Vercel Function (Low)
 
-## Phase 3 — Resolved (verified, keep `[x]`)
+**Where:** `src/components/sections/Contact.jsx`, `vercel.json` (Content-Security-Policy), Vercel project.
 
-### [x] BUG-01 — Hide dead "Code" buttons on project cards (High, resolved 2026-12-17)
-- **Files:** `src/components/sections/Projects.jsx`, `src/config/projectdata.js`
-- **What was done:** 3 projects now have real repo URLs (`HG-Blogs`, `Sift`, `Star-Test-System`); Code link is wrapped in `{project.github && (...)}`.
-- **Guards:** `src/test/project-links.test.jsx`, `src/test/project-code-guard.test.jsx`.
-- **Verified:** each card links to its own repo; a `github: null` project shows no Code button and no `<a>` without `href`.
+**Important points:**
+- The form calls SheetDB and EmailJS directly from the browser. Both endpoints and public keys are visible in the client bundle and the CSP allow-list.
+- Move both calls behind a serverless function (Vercel Function) before promoting the form widely.
+- After the switch, the SheetDB and EmailJS secrets live on the server only, and the client CSP no longer needs their origins.
 
-### [x] BUG-02 — `.env` missing; contact form and social links disabled (High, resolved 2026-12-16)
-- **Files:** `.env`, `.env.example`, `src/components/sections/Contact.jsx`, `src/config/navigation.js`
-- **What was done:** `.env` has all 6 keys (git-ignored). Google Sheet headers set. EmailJS template fixed. Form submit passed locally and live (row deleted). Social links render from env.
-- **Remaining:** Vercel Preview keys — tracked in Phase 1 above.
+**Tasks:**
+- [ ] Add a Vercel Function that accepts the form fields, writes to SheetDB, and sends the EmailJS email.
+- [ ] Point `Contact.jsx` at the function and keep the current success/error dialogs and cooldown.
+- [ ] Remove the direct SheetDB/EmailJS origins from the CSP in `vercel.json` after the switch.
+- [ ] Test one real submit on a Preview deploy and delete the test row from the Google Sheet.
 
-### [x] BUG-03 — Stale README and report references (Medium, resolved 2026-12-17)
-- **File:** `README.md`
-- **What was done:** links point only to existing files, project counts match 3 projects, AOS duration is 200 ms desktop / 150 ms mobile, `.env` and social-link notes match the workspace.
-
-### [x] BUG-04 — "View All" labels show total count; Certifications toggle lacks `aria-expanded` (Low, resolved 2026-12-17)
-- **Files:** `src/components/sections/Projects.jsx`, `src/components/sections/Certifications.jsx`, config files
-- **What was done:** labels show the hidden count (for example "View All (2)"); Certifications toggle has `aria-expanded={showAll}` and `type='button'`.
-- **Tests:** `src/components/sections/Certifications.test.jsx`, `src/test/projects-view-all.test.jsx`.
-
-### [x] BUG-05 — Soft 404: unknown paths return HTTP 200 and use home title (Low, resolved locally 2026-12-17)
-- **Files:** `src/components/feedback/NotFound.jsx`, `vercel.json`, `404.html`, `vite.config.js`
-- **What was done:** catch-all rewrite removed; `404.html` added as a Vite entry; NotFound sets and restores the title `Page not found | Ayush Gupta`.
-- **Tests:** `src/components/feedback/NotFound.test.jsx`, `src/test/vercel-config.test.js`.
-- **Remaining:** live HTTP 404 check waits for the next deploy (phase 0 / BUG-07).
-
-### [x] BUG-06 — Contact submit error does not clear on field edit (Low, resolved 2026-12-17)
-- **File:** `src/components/sections/Contact.jsx` (`handleChange`)
-- **What was done:** editing any field clears that field error and the `submit` error.
-- **Test:** added in `src/components/sections/Contact.test.jsx`.
-
-### [x] BUG-08 — `.env.example` starts with `[TEMPLATE]` (Low, resolved 2026-12-17)
-- **File:** `.env.example`
-- **What was done:** first line is now `# Copy this file to .env and fill in your own values.`; file is still tracked.
+**Done when:**
+- The browser makes no direct requests to SheetDB or EmailJS.
+- A real submit still shows the success dialog, saves a SheetDB row, and sends an EmailJS email.
+- Existing contact form tests pass.
 
 ---
 
-## Final check before marking live
+## Final check
 
-- [ ] All P0 tasks are `[x]` (BUG-07).
-- [ ] All P1 tasks are `[x]` (BUG-09, BUG-02 Preview keys).
-- [ ] P2 tasks are `[x]` or accepted as remaining (BUG-10).
-- [ ] `npm run build` passes.
-- [ ] `npm run lint` passes with 0 errors.
-- [ ] `npm test` passes.
-- [ ] `git push origin main` done and Vercel deploy is green.
-- [ ] Live site checked: bundle hash matches, 0 console errors, 3 projects, Resume download works.
-- [ ] Live unknown path returns HTTP 404 with the 404 title.
-- [ ] Mobile hero at 390×844: SCROLL indicator does not overlap "Contact Me".
+- [ ] All tasks above are `[x]`.
+- [ ] `npm run build`, `npm run lint`, and `npm test` pass.
+- [ ] Live site checked after the deploy: bundle hash matches, 0 console errors, mobile hero overlap is gone.

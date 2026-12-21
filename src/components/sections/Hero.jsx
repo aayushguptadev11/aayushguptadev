@@ -205,7 +205,7 @@ const Hero = ({ darkMode }) => {
                 {showScrollHint && (
                     <a
                         href='#about'
-                        className='absolute bottom-8 left-1/2 -translate-x-1/2 inline-flex flex-row items-center gap-3
+                        className='absolute bottom-8 left-1/2 -translate-x-1/2 hidden sm:inline-flex flex-row items-center gap-3
                         opacity-60 hover:opacity-100 transition-opacity duration-300 z-10'
                     >
                         <span className={`text-xs font-medium tracking-widest uppercase
