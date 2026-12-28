@@ -45,3 +45,13 @@ describe('AboutModal header', () => {
     expect(desktopTagline).toHaveClass('sm:block')
   })
 })
+
+describe('AboutModal resume download', () => {
+  it('downloads the resume as ayush_gupta_resume.pdf', () => {
+    render(<AboutModal isOpen onClose={vi.fn()} darkMode />)
+
+    const download = screen.getByRole('link', { name: /download resume/i })
+    expect(download.getAttribute('href')).toContain('ayush_gupta_resume.pdf')
+    expect(download.getAttribute('download')).toBe('ayush_gupta_resume.pdf')
+  })
+})

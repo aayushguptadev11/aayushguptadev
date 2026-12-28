@@ -54,11 +54,11 @@ A modern, responsive portfolio website built with **React** and **Tailwind CSS**
 <tr>
 <td align="center">
 <b>🌙 Dark Mode</b><br/>
-<img src="src/assets/screenshots/desktop-dark.webp" alt="Desktop Dark Mode" width="600" />
+<img src="src/assets/screenshots/desktop/hero_dark.webp" alt="Desktop Dark Mode" width="600" />
 </td>
 <td align="center">
 <b>☀️ Light Mode</b><br/>
-<img src="src/assets/screenshots/desktop-light.webp" alt="Desktop Light Mode" width="600" />
+<img src="src/assets/screenshots/desktop/hero_light.webp" alt="Desktop Light Mode" width="600" />
 </td>
 </tr>
 </table>
@@ -71,12 +71,12 @@ A modern, responsive portfolio website built with **React** and **Tailwind CSS**
 <table>
 <tr>
 <td align="center">
-<b>🌙 Dark Mode</b><br/>
-<img src="src/assets/screenshots/mobile-dark.webp" alt="Mobile Dark Mode" width="200" />
+<b>☀️ Light Mode</b><br/>
+<img src="src/assets/screenshots/mobile/hero_light.webp" alt="Mobile Light Mode" width="200" />
 </td>
 <td align="center">
-<b>☀️ Light Mode</b><br/>
-<img src="src/assets/screenshots/mobile-light.webp" alt="Mobile Light Mode" width="200" />
+<b>🌙 Dark Mode</b><br/>
+<img src="src/assets/screenshots/mobile/hero_dark.webp" alt="Mobile Dark Mode" width="200" />
 </td>
 </tr>
 </table>
@@ -111,7 +111,7 @@ A modern, responsive portfolio website built with **React** and **Tailwind CSS**
 - 🗂 **Project Filtering** — Filter by Full Stack, Frontend, Backend
 - 📧 **Contact Form** — Sends email via EmailJS + saves to Google Sheets, with per-channel failure feedback
 - 🔒 **Coming Soon Modal** — For upcoming project demos
-- 📄 **Resume Download** — Direct PDF download
+- 📄 **Resume Preview & Download** — WebP preview in the modal + direct PDF download (`ayush_gupta_resume.pdf`)
 - ⬆️ **Scroll Progress Bar** — Visual progress indicator
 - 🎨 **Particle Background** — Canvas-based animated particles
 - 💬 **Testimonials Carousel** — Auto-rotating with touch swipe support
@@ -167,7 +167,7 @@ src/
 │   ├── certificates/     # Certificate images
 │   ├── icons/            # Skill & social icons
 │   ├── images/           # Section images (hero, about, contact)
-│   ├── pdf/              # Resume.pdf — text-based A4 (selectable, ATS-readable)
+│   ├── resume/           # ayush_gupta_preview.webp (modal preview) + ayush_gupta_resume.pdf (download, text-based A4, ATS-readable)
 │   ├── projects/         # Project screenshots
 │   ├── screenshots/      # README screenshots
 │   └── testimonials/     # Testimonial avatars
@@ -212,14 +212,14 @@ Root files worth knowing:
 | `404.html` | Vite entry served by Vercel with HTTP 404 for unknown paths; boots the app to show the `NotFound` screen |
 | `public/robots.txt`, `public/sitemap.xml` | Crawler rules and sitemap for `https://www.aayushguptadev.in/` |
 | `.env.example` | Template for the six `VITE_*` environment variables |
-| `report/` | Pending work report + checklist (`bug.md`, `checklist.md`, `mobile-test/` QA screenshots) |
+| `report/` | Pending work report + checklist (`bug.md`, `checklist.md`) |
 
 ## 🧪 Code review & remediation
 
 - `report/checklist.md` — open tasks only, grouped by priority, with files and done-when checks.
 - `report/bug.md` — open issues only, with details and evidence (BUG-09 follow-up, BUG-02 follow-up, BUG-10, P2-10).
 
-### Remediation status (updated 2026-12-21)
+### Remediation status (updated 2026-12-28)
 
 - **B-1 — certificate images:** closed. The five owner-supplied scans are in place, resized to 1600×900 WebP (206–265 KB each — under the 300 KB target) and verified (every scan reads Ayush Gupta, no distortion, all five modals open and close). `certificationsdata.js` titles/issuers/dates now match the scans (Starverse Academy); `src/test/certificate-metadata.test.js` fails if the labels drift.
 - **B-2 — contact form:** local `.env` has all six `VITE_*` values (2026-12-08) and the validation/error paths are tested. Production keys are set in Vercel and a real live submit passed on 2026-12-17 (success dialog, SheetDB row saved and deleted, EmailJS returned success). Preview keys are still missing (see Pending deployment work).
@@ -228,6 +228,7 @@ Root files worth knowing:
 - **B-4 — section dead space:** fixed. Only the hero reserves `100svh`, and only from `sm` up (the mobile hero sizes to its content); every other section sizes to content. Page height at 1920×1080 9211 → 7448 px, empty space around sections 240–461 → 160 px.
 - **B-5 — AOS blank content after a jump:** fixed. 200 ms desktop / 150 ms mobile, offset 0, entrance delays capped at 150 ms. A hard jump to y=1500 is fully visible in 525 ms (was 1607 ms), mobile in 335 ms, Testimonials in 533 ms.
 - **B-6 — back-to-top “not visible”:** verified as not reproducible at 1920×1080 and 390×844 (hidden at scrollY ≤ 300, visible at 1500, top of the hit stack). No code change.
+- **Resume preview & download (2026-12-28):** `ResumeModal` now shows the `ayush_gupta_preview.webp` image instead of a PDF `<iframe>`. The Download button still serves `ayush_gupta_resume.pdf` (filename set by the `download` attribute); `AboutModal` uses the same PDF. Verified in headed Chrome at 1280×720, 768×1024, 405×720 in dark and light mode: preview loads, no horizontal overflow, download saves `ayush_gupta_resume.pdf` with a matching MD5. Full suite: 44 files, 111 tests. These changes are local only (not pushed).
 - **2026-12-21 status (BUG-01…BUG-10):** BUG-01 … BUG-09 are resolved and removed from `report/`. BUG-07 (push + live deploy) was verified on 2026-12-21: live serves the current bundle and unknown paths return HTTP 404. Open work is listed in `report/checklist.md` and `report/bug.md`.
 
 ## ⏳ Pending deployment work
@@ -238,7 +239,7 @@ Remaining items (pending only — details in `report/checklist.md`):
 
 - [ ] **P1 — BUG-09 follow-up — Deploy the mobile hero fix:** the fix is done locally (scroll hint hidden below `sm`) and local tests and lint pass. Pending: commit and push (with user approval), wait for the Vercel deploy, and verify on live at 390×844 and 430×932.
 - [ ] **P1 — BUG-02 follow-up — Contact form credentials:** all six `VITE_*` keys are set in Vercel **Production** (confirmed 2026-12-17) and a real live submit passed on 2026-12-17 (success dialog, SheetDB row saved and then deleted). The six keys are still missing in Vercel **Preview**. Without them the form shows “Contact form is not configured”.
-- [ ] **P2 — BUG-10 — Resume PDF content:** the Resume PDF shows an old email (`aayushgupta1234@gmail.com`), old experience text, and "Merit Tracker System"; it will be regenerated from the current site data later.
+- [ ] **P2 — BUG-10 — Resume PDF and preview image content:** the preview image and the PDF show an old email (`aayushgupta1234@gmail.com`), old experience text, and "Merit Tracker System"; both will be regenerated from the current site data later. The modal preview (`ayush_gupta_preview.webp`) and download (`ayush_gupta_resume.pdf`) wiring is done locally (2026-12-28) and waits for the next push.
 - [ ] **P2-10 — Contact proxy:** the form still calls SheetDB and EmailJS directly from the browser. Move both behind a serverless function (Vercel Function) before promoting the form widely.
 
 ---

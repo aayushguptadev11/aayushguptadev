@@ -4,8 +4,8 @@ export const RESUME_MODAL_TEXTS = {
   subtitle: 'Read-only preview',
   closeLabel: 'Close resume viewer',
   downloadLabel: 'Download',
-  downloadFileName: 'Ayush-Gupta-Resume.pdf',
-  frameTitle: 'Ayush Gupta — Resume PDF',
+  downloadFileName: 'ayush_gupta_resume.pdf',
+  previewAlt: 'Ayush Gupta — Resume preview',
 }
 
 // Coming Soon Modal UI Texts

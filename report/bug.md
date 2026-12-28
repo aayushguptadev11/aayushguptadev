@@ -2,19 +2,19 @@
 
 - **Project:** aayushguptadev (React 19 + Vite 8 + Tailwind CSS 4 portfolio)
 - **Review started:** 2026-12-16
-- **Last updated:** 2026-12-21
+- **Last updated:** 2026-12-28
 - **Reviewed against:** working tree (`src/`, `public/`, `index.html`, config files) and live site `https://www.aayushguptadev.in/`
 - **Run mode:** local dev server (`npm run dev`), production preview (`npm run preview`), and live Vercel deployment (headed Chrome)
 
 This report lists only the open work. Earlier issues BUG-01 … BUG-09 are resolved and were removed on 2026-12-21; the git history keeps the old details.
 
-**Status summary (2026-12-21):**
+**Status summary (2026-12-28):**
 
 | Priority | Issue | Severity | Status |
 |---|---|---|---|
 | P1 | BUG-09 follow-up — hero scroll-hint fix is local only; pending push and live check | Medium | Open (pending deploy) |
 | P1 | BUG-02 follow-up — six `VITE_*` keys missing in Vercel Preview | Medium | Open |
-| P2 | BUG-10 — Resume PDF content does not match the site | Low | Open (user will update the PDF) |
+| P2 | BUG-10 — Resume PDF and preview image content do not match the site | Low | Open (preview/download wiring done; content waits for user) |
 | P2 | P2-10 — Contact form calls SheetDB and EmailJS directly from the browser | Low | Open (deferred) |
 
 ---
@@ -28,7 +28,7 @@ This report lists only the open work. Earlier issues BUG-01 … BUG-09 are resol
 **Fixed locally (2026-12-21):**
 - The scroll hint link now uses `hidden sm:inline-flex` instead of `inline-flex`, so it is hidden below `sm` (640 px) and cannot cover the "Contact Me" button on phones. The mobile hero keeps its `pb-10` spacing.
 - `Hero.test.jsx` has a test for the hidden hint; it failed before the change and passes now.
-- Full suite passes (44 files, 110 tests); `npm run lint` has 0 errors.
+- Full suite passes (44 files, 111 tests as of 2026-12-28); `npm run lint` has 0 errors.
 - Local dev Chrome (agent-browser): at 390×844 and 430×932 (dark + light) the hint has `display: none`, the hit test at the centre of "Contact Me" returns the link, and there is no horizontal overflow. At 360×800 and 320×568 the hint is absent; the button gets the hit after scrolling into view. At 1280×900 the hint still shows (`display: flex`) and the button works.
 
 **Still pending:**
@@ -59,9 +59,17 @@ This report lists only the open work. Earlier issues BUG-01 … BUG-09 are resol
 
 ---
 
-### BUG-10 — Open — Resume PDF content does not match the portfolio
+### BUG-10 — Open — Resume PDF and preview image content do not match the portfolio
 
-**Where:** `src/assets/pdf/Resume.pdf` (shown in `ResumeModal`).
+**Where:** `src/assets/resume/ayush_gupta_resume.pdf` (download) and `src/assets/resume/ayush_gupta_preview.webp` (preview image shown in `ResumeModal`).
+
+**Fixed locally (2026-12-28):**
+- `ResumeModal` shows `ayush_gupta_preview.webp` as the preview image. The old PDF `<iframe>` and its URL params are removed.
+- The Download button serves `ayush_gupta_resume.pdf` with `download='ayush_gupta_resume.pdf'`. `AboutModal` download uses the same PDF.
+- Rewired in headed Chrome at 1280×720, 768×1024, 405×720 (dark + light): preview image loads, no horizontal overflow, download saves `ayush_gupta_resume.pdf` (MD5 matches the source).
+- Full suite passes: 44 files, 111 tests.
+
+**Still pending:** the PDF and preview image content are old (see below). The user will update both files later. These local changes are not pushed yet.
 
 **What happens (mobile, headed Chrome, iPhone 14 390×844, 2026-12-18):**
 - The Resume PDF shows the email `aayushgupta1234@gmail.com`, while the Contact section and Footer show `aayushguptadev@zohomail.in`.
@@ -71,14 +79,14 @@ This report lists only the open work. Earlier issues BUG-01 … BUG-09 are resol
 
 **Expected:** the Resume PDF matches the current site data: contact email, current role/experience, and the 3 current projects.
 
-**Suggested fix:** regenerate `Resume.pdf` from the current profile data and re-check the PDF in the Resume modal. Keep it a text-selectable A4 PDF, ATS-readable.
+**Suggested fix:** regenerate `ayush_gupta_resume.pdf` and `ayush_gupta_preview.webp` from the current profile data. Keep the PDF a text-selectable A4 PDF, ATS-readable.
 
-**Evidence:** `report/mobile-test/screenshots/32-resume-modal-light.jpg`.
+**Evidence:** found on 2026-12-18. The old QA screenshot folder (`report/mobile-test/screenshots/`) was removed from the repo.
 
 **Done when:**
-- The Resume PDF email matches the Contact section email.
-- Experience and projects match the site data.
-- The Resume modal shows the new PDF in dark and light mode at 390×844; the Download link returns 200.
+- The Resume PDF and preview image emails match the Contact section email.
+- Experience and projects in both files match the site data.
+- The Resume modal shows the new preview image in dark and light mode at 1280×720, 768×1024, 405×720; the Download link returns 200.
 
 ---
 
@@ -102,4 +110,4 @@ This report lists only the open work. Earlier issues BUG-01 … BUG-09 are resol
 
 - Preview contact form submit test (waits for BUG-02 follow-up).
 - Live mobile hero after the next deploy (waits for BUG-09 follow-up).
-- Resume PDF content after the PDF is updated (waits for BUG-10).
+- Resume PDF and preview image content after both files are updated (waits for BUG-10). The modal preview and download flow is already verified (2026-12-28).

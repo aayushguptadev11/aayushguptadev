@@ -78,3 +78,6 @@ pnpm-workspace.yaml
 
 # Visual QA screenshots
 qa-shots/
+
+# Graphify generated artifacts
+graphify-out/

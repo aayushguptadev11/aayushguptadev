@@ -3,20 +3,22 @@ import { describe, expect, it, vi } from 'vitest'
 import ResumeModal from './ResumeModal'
 
 describe('ResumeModal', () => {
-  it('shows the resume PDF in a read-only viewer with a visible scrollbar', () => {
+  it('shows the resume preview image inside a scrollable body', () => {
     render(<ResumeModal isOpen onClose={() => {}} darkMode />)
 
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveAttribute('aria-modal', 'true')
 
-    const frame = dialog.querySelector('iframe')
-    expect(frame).not.toBeNull()
-    expect(frame.getAttribute('title')).toMatch(/resume/i)
-    expect(frame.getAttribute('src')).toContain('Resume.pdf')
-    // The PDF toolbar is hidden so the visitor can only read it
-    expect(frame.getAttribute('src')).toContain('toolbar=0')
-    // Scrollbar must stay visible so users know there is more below
-    expect(frame.getAttribute('src')).not.toContain('scrollbar=0')
+    expect(dialog.querySelector('iframe')).toBeNull()
+
+    const img = dialog.querySelector('img')
+    expect(img).not.toBeNull()
+    expect(img.getAttribute('src')).toContain('ayush_gupta_preview.webp')
+    expect(img.getAttribute('alt')).toMatch(/resume/i)
+    expect(img.parentElement).toHaveClass('sm:overflow-y-auto')
+
+    // The preview is an image, not a PDF viewer URL
+    expect([...dialog.querySelectorAll('[src]')].some((el) => el.getAttribute('src').includes('toolbar=0'))).toBe(false)
   })
 
   it('offers a download link left of the close button', () => {
@@ -25,7 +27,8 @@ describe('ResumeModal', () => {
     const dialog = screen.getByRole('dialog')
     const download = dialog.querySelector('a[download]')
     expect(download).not.toBeNull()
-    expect(download.getAttribute('href')).toContain('Resume.pdf')
+    expect(download.getAttribute('href')).toContain('ayush_gupta_resume.pdf')
+    expect(download.getAttribute('download')).toBe('ayush_gupta_resume.pdf')
     expect(download.textContent).toMatch(/download/i)
 
     const close = screen.getByRole('button', { name: /close/i })

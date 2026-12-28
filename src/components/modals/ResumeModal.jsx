@@ -5,11 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, FileText, Download } from 'lucide-react'
 import { useModalA11y, useScrollLock } from '../../hooks/useModal'
 import { RESUME_MODAL_TEXTS } from '../../config/modals.js'
-import CV from '../../assets/pdf/Resume.pdf'
-
-// The PDF toolbar and side panes are hidden so visitors can only read.
-// The scrollbar stays visible so users know there is more content below.
-const READ_ONLY_PDF = `${CV}#toolbar=0&navpanes=0&view=FitH`
+import CV from '../../assets/resume/ayush_gupta_resume.pdf'
+import RESUME_PREVIEW from '../../assets/resume/ayush_gupta_preview.webp'
 
 const backdrop = {
   hidden: { opacity: 0 },
@@ -120,17 +117,17 @@ const ResumeModal = ({ isOpen, onClose, darkMode }) => {
               </div>
             </div>
 
-            {/* ── PDF Viewer (read-only) ──────────────────── */}
+            {/* ── Preview (read-only image) ───────────────── */}
             <div
-              className={`sm:flex-1 sm:min-h-0 p-2 sm:p-3 ${
+              className={`sm:flex-1 sm:min-h-0 sm:overflow-y-auto p-2 sm:p-3 ${
                 darkMode ? 'bg-gray-950' : 'bg-gray-100'
               }`}
             >
-              {/* Mobile: A4 aspect box hugs the page (no empty space). Desktop: fill the card. */}
-              <iframe
-                src={READ_ONLY_PDF}
-                title={texts.frameTitle}
-                className='w-full aspect-[210/297] sm:aspect-auto sm:h-full rounded-xl border-0 bg-white'
+              <img
+                src={RESUME_PREVIEW}
+                alt={texts.previewAlt}
+                draggable={false}
+                className='block w-full max-w-full h-auto rounded-xl border-0 bg-white'
               />
             </div>
           </motion.div>

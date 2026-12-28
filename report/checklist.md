@@ -3,17 +3,17 @@
 This file tracks only the work that is still open. Resolved items were removed on 2026-12-21.
 Details and evidence for every open issue are in `report/bug.md`.
 
-**Source:** `report/bug.md` (last updated 2026-12-21)
+**Source:** `report/bug.md` (last updated 2026-12-28)
 **Project:** aayushguptadev (React 19 + Vite 8 + Tailwind CSS 4 portfolio)
 **Run mode:** local dev (`npm run dev`), production preview (`npm run preview`), and live Vercel deployment
 
-**Current status (2026-12-21):**
+**Current status (2026-12-28):**
 
 | Priority | Task | Severity | Status |
 |---|---|---|---|
 | P1 | BUG-09 follow-up — push local hero scroll-hint fix and verify on live | Medium | Pending (fix done locally, not pushed) |
 | P1 | BUG-02 follow-up — Vercel Preview env keys | Medium | Pending (Vercel dashboard) |
-| P2 | BUG-10 — Resume PDF content out of date | Low | Pending (user will update) |
+| P2 | BUG-10 — Resume PDF and preview image content out of date | Low | Pending (preview/download wiring done 2026-12-28; content waits for user) |
 | P2 | P2-10 — Contact proxy (SheetDB + EmailJS behind a serverless function) | Low | Pending (deferred) |
 
 **Rules**
@@ -31,7 +31,7 @@ Details and evidence for every open issue are in `report/bug.md`.
 
 **Current state (2026-12-21):**
 - Fix is done locally but not committed or pushed: the scroll hint link in `Hero.jsx` is `hidden sm:inline-flex` (was `inline-flex`), so it is hidden below `sm` (640 px) and cannot cover "Contact Me" on phones. The mobile hero keeps its `pb-10` spacing.
-- Test added in `Hero.test.jsx`; full suite passes (44 files, 110 tests); `npm run lint` has 0 errors.
+- Test added in `Hero.test.jsx`; full suite passes (44 files, 111 tests as of 2026-12-28); `npm run lint` has 0 errors.
 - Local dev in Chrome (agent-browser): at 390×844 and 430×932 (dark + light) the hint has `display: none`, the hit test at the centre of "Contact Me" returns the link, and there is no horizontal overflow. At 360×800 and 320×568 the hint is absent; the button gets the hit after scrolling into view. At 1280×900 the hint still shows (`display: flex`).
 - Live still has the old build: at 390×844 the hint has `display: flex`.
 
@@ -78,9 +78,9 @@ Details and evidence for every open issue are in `report/bug.md`.
 
 ## Phase 2 — P2
 
-### [ ] BUG-10 — Update the Resume PDF to match the portfolio (Low)
+### [ ] BUG-10 — Update the Resume PDF and preview image to match the portfolio (Low)
 
-**Where:** `src/assets/pdf/Resume.pdf` (shown in `ResumeModal`).
+**Where:** `src/assets/resume/ayush_gupta_resume.pdf` (download) and `src/assets/resume/ayush_gupta_preview.webp` (preview image shown in `ResumeModal`).
 
 **Important points:**
 - Resume shows the email `aayushgupta1234@gmail.com`; Contact and Footer show `aayushguptadev@zohomail.in`.
@@ -88,20 +88,22 @@ Details and evidence for every open issue are in `report/bug.md`.
 - About modal says "Full Stack Development Intern — Unified Mentor — 3-Month Virtual Internship" and does not list ExpertsofDeals as the current role.
 - Resume projects: "Star Test System" and "Merit Tracker System". Site projects: HG Blogs, Sift, Star Test System (no Merit Tracker).
 - The Resume must use the same profile data as the site.
-- The user will update this PDF later.
-- Evidence: `report/mobile-test/screenshots/32-resume-modal-light.jpg`.
+- The preview image (`ayush_gupta_preview.webp`) has the same old content as the PDF.
+- The user will update both files later.
+- Wiring is done (2026-12-28): modal shows the preview image; download saves `ayush_gupta_resume.pdf`. Local only, not pushed yet.
+- Evidence: found on 2026-12-18; the old QA screenshot folder was removed from the repo.
 
 **Tasks:**
-- [ ] Regenerate `Resume.pdf` with the current email (`aayushguptadev@zohomail.in`).
+- [ ] Regenerate `ayush_gupta_resume.pdf` and `ayush_gupta_preview.webp` with the current email (`aayushguptadev@zohomail.in`).
 - [ ] Update experience to match the About modal: ExpertsofDeals as current, Unified Mentor as a 3-month internship.
 - [ ] Update the projects list to the 3 current projects: HG Blogs, Sift, Star Test System.
-- [ ] Replace `src/assets/pdf/Resume.pdf` (keep it a text-selectable A4 PDF, ATS-readable).
-- [ ] Open the Resume modal in dark and light mode at 390×844: the PDF loads and the download works.
+- [x] Resume download uses `src/assets/resume/ayush_gupta_resume.pdf` and the modal preview shows `src/assets/resume/ayush_gupta_preview.webp` (2026-12-28). Keep the PDF a text-selectable A4 PDF, ATS-readable.
+- [x] Open the Resume modal in dark and light mode at 1280×720, 768×1024, 405×720: preview image loads, page has no horizontal overflow, and the download saves `ayush_gupta_resume.pdf` (verified 2026-12-28, headed Chrome).
 
 **Done when:**
-- The Resume PDF email matches the Contact section email.
-- Experience and projects match the site data.
-- The Resume modal shows the new PDF in dark and light mode; the Download link returns 200.
+- The Resume PDF and preview image emails match the Contact section email.
+- Experience and projects in both files match the site data.
+- The Resume modal shows the new preview image in dark and light mode; the Download link returns 200.
 
 ### [ ] P2-10 — Contact proxy: move SheetDB and EmailJS behind a Vercel Function (Low)
 

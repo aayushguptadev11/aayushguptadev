@@ -89,8 +89,6 @@ describe('hero layout', () => {
     fireEvent.click(screen.getByRole('button', { name: /my resume/i }))
 
     const dialog = screen.getByRole('dialog')
-    const frame = dialog.querySelector('iframe')
-    expect(frame).not.toBeNull()
-    expect(frame.getAttribute('src')).toContain('Resume.pdf')
+    expect(dialog.querySelector('img[src*="ayush_gupta_preview.webp"]')).not.toBeNull()
   })
 })

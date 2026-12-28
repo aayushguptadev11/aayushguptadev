@@ -15,7 +15,7 @@ import {
 } from 'lucide-react'
 import { ABOUT_MODAL_DATA, ABOUT_MODAL_TEXTS } from '../../config/aboutdata.js'
 import about from '../../assets/images/about.webp'
-import CV from '../../assets/pdf/Resume.pdf'
+import CV from '../../assets/resume/ayush_gupta_resume.pdf'
 
 // ── Animation Variants ──────────────────────────────────────────
 const backdrop = {
@@ -407,7 +407,7 @@ const AboutModal = ({ isOpen, onClose, darkMode }) => {
               >
                 <a
                   href={CV}
-                  download
+                  download='ayush_gupta_resume.pdf'
                   className='flex-1 inline-flex items-center justify-center gap-2 py-3 sm:py-3.5 px-5 sm:px-6 bg-linear-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-semibold text-sm hover:shadow-[0_0_30px_rgba(59,130,246,0.5)] transition-all duration-300'
                 >
                   <Download className='w-4 h-4' />
