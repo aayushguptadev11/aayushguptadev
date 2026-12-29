@@ -1,8 +1,8 @@
-import cert1 from '../assets/certificates/cert1.webp'
-import cert2 from '../assets/certificates/cert2.webp'
-import cert3 from '../assets/certificates/cert3.webp'
-import cert4 from '../assets/certificates/cert4.webp'
-import cert5 from '../assets/certificates/cert5.webp'
+import cert1 from '../assets/certificates/certificates_1.webp'
+import cert2 from '../assets/certificates/certificates_2.webp'
+import cert3 from '../assets/certificates/certificates_3.webp'
+import cert4 from '../assets/certificates/certificates_4.webp'
+import cert5 from '../assets/certificates/certificates_5.webp'
 
 // Certifications Data
 export const CERTIFICATIONS = [

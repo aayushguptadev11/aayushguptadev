@@ -211,15 +211,17 @@ Root files worth knowing:
 | `vercel.json` | Vercel config: real 404 for unknown paths, security headers + CSP (X-Frame-Options, HSTS, nosniff), immutable cache for `/assets/*` |
 | `404.html` | Vite entry served by Vercel with HTTP 404 for unknown paths; boots the app to show the `NotFound` screen |
 | `public/robots.txt`, `public/sitemap.xml` | Crawler rules and sitemap for `https://www.aayushguptadev.in/` |
+| `docs/Graphics.txt` | Asset naming and exact-size spec (source of truth for image paths) |
+| `docs/Structure.txt` | Full project folder snapshot (from before the `docs/` move) |
 | `.env.example` | Template for the six `VITE_*` environment variables |
 | `report/` | Pending work report + checklist (`bug.md`, `checklist.md`) |
 
 ## 🧪 Code review & remediation
 
 - `report/checklist.md` — open tasks only, grouped by priority, with files and done-when checks.
-- `report/bug.md` — open issues only, with details and evidence (BUG-09 follow-up, BUG-02 follow-up, BUG-10, P2-10).
+- `report/bug.md` — open issues only, with details and evidence (P2-10, asset naming + favicon cleanup pending deploy).
 
-### Remediation status (updated 2026-12-28)
+### Remediation status (updated 2026-12-29)
 
 - **B-1 — certificate images:** closed. The five owner-supplied scans are in place, resized to 1600×900 WebP (206–265 KB each — under the 300 KB target) and verified (every scan reads Ayush Gupta, no distortion, all five modals open and close). `certificationsdata.js` titles/issuers/dates now match the scans (Starverse Academy); `src/test/certificate-metadata.test.js` fails if the labels drift.
 - **B-2 — contact form:** local `.env` has all six `VITE_*` values (2026-12-08) and the validation/error paths are tested. Production keys are set in Vercel and a real live submit passed on 2026-12-17 (success dialog, SheetDB row saved and deleted, EmailJS returned success). Preview keys are still missing (see Pending deployment work).
@@ -229,6 +231,8 @@ Root files worth knowing:
 - **B-5 — AOS blank content after a jump:** fixed. 200 ms desktop / 150 ms mobile, offset 0, entrance delays capped at 150 ms. A hard jump to y=1500 is fully visible in 525 ms (was 1607 ms), mobile in 335 ms, Testimonials in 533 ms.
 - **B-6 — back-to-top “not visible”:** verified as not reproducible at 1920×1080 and 390×844 (hidden at scrollY ≤ 300, visible at 1500, top of the hit stack). No code change.
 - **Resume preview & download (2026-12-28):** `ResumeModal` now shows the `ayush_gupta_preview.webp` image instead of a PDF `<iframe>`. The Download button still serves `ayush_gupta_resume.pdf` (filename set by the `download` attribute); `AboutModal` uses the same PDF. Verified in headed Chrome at 1280×720, 768×1024, 405×720 in dark and light mode: preview loads, no horizontal overflow, download saves `ayush_gupta_resume.pdf` with a matching MD5. Full suite: 44 files, 111 tests. These changes are local only (not pushed).
+- **Reference check (2026-12-29):** `docs/Graphics.txt` has 40 entries; all 40 paths exist (unlisted: `src/assets/resume/ayush_gupta_resume.pdf`, not a graphic). Size mismatch fixed: `public/og_image.webp` is 1440×810, so `docs/Graphics.txt` and the `og:image` width/height meta in `index.html` now say 1440×810 (was 1200×593). All `src/` asset imports and `index.html` / `404.html` / `site.webmanifest` references resolve. `Graphics.txt` and `Structure.txt` now live in `docs/`, so doc paths use `docs/Graphics.txt`. `docs/Structure.txt` is a snapshot from before the move (still lists both files at root and no `docs/` folder). Checks: `npm run lint` exit 0, `npm run build` exit 0, `npm test` 44 files, 111 tests pass. All changes are local only (not committed).
+- **Asset naming + favicon cleanup (2026-12-28):** files renamed per `docs/Graphics.txt` (`certificates_1..5.webp`, `project_1..3.webp`, `person_1..6.webp`, `og_image.webp`, `apple-touch-icon.png`) and all references updated in `index.html`, `404.html`, `src/`, and tests. `public/favicon.svg` is removed; the site uses `favicon.ico` plus the 16/32 PNG icons. `public/site.webmanifest` now has `name`, `short_name`, and `theme_color`. `Graphics.txt` is updated (total 40 files; `favicon.ico` spec lists 16/32/48 px, matching the file). Pre-deploy verification (2026-12-28): 40/40 `Graphics.txt` paths exist and sizes match; `npx eslint .` exit 0; `npm run build` exit 0; `npm test` 44 files, 111 tests pass; preview `public/` URLs all return 200 with the right content type; browser at 1280×720, 768×1024, 405×720 shows 8 sections, 23 images loaded, 0 overflow, all modals work, 404 page shows, mobile menu opens, and 0 console errors. These changes are local only (not pushed).
 - **2026-12-21 status (BUG-01…BUG-10):** BUG-01 … BUG-09 are resolved and removed from `report/`. BUG-07 (push + live deploy) was verified on 2026-12-21: live serves the current bundle and unknown paths return HTTP 404. Open work is listed in `report/checklist.md` and `report/bug.md`.
 
 ## ⏳ Pending deployment work
@@ -237,9 +241,8 @@ Root files worth knowing:
 
 Remaining items (pending only — details in `report/checklist.md`):
 
-- [ ] **P1 — BUG-09 follow-up — Deploy the mobile hero fix:** the fix is done locally (scroll hint hidden below `sm`) and local tests and lint pass. Pending: commit and push (with user approval), wait for the Vercel deploy, and verify on live at 390×844 and 430×932.
-- [ ] **P1 — BUG-02 follow-up — Contact form credentials:** all six `VITE_*` keys are set in Vercel **Production** (confirmed 2026-12-17) and a real live submit passed on 2026-12-17 (success dialog, SheetDB row saved and then deleted). The six keys are still missing in Vercel **Preview**. Without them the form shows “Contact form is not configured”.
-- [ ] **P2 — BUG-10 — Resume PDF and preview image content:** the preview image and the PDF show an old email (`aayushgupta1234@gmail.com`), old experience text, and "Merit Tracker System"; both will be regenerated from the current site data later. The modal preview (`ayush_gupta_preview.webp`) and download (`ayush_gupta_resume.pdf`) wiring is done locally (2026-12-28) and waits for the next push.
+- [ ] **P2 — Asset naming + favicon cleanup + `docs/` move:** done locally (2026-12-29, reference check passed). Pending: commit and push (with user approval), wait for the Vercel deploy, and verify on live that all `public/` files return 200 and `favicon.ico` shows in the tab.
+- [ ] **P2 — BUG-10 — Resume PDF and preview image content:** the preview image and the PDF show an old email (`aayushgupta1234@gmail.com`), old experience text, and "Merit Tracker System"; both will be regenerated from the current site data later. The modal preview (`ayush_gupta_preview.webp`) and download (`ayush_gupta_resume.pdf`) wiring is deployed and verified on live (2026-12-28).
 - [ ] **P2-10 — Contact proxy:** the form still calls SheetDB and EmailJS directly from the browser. Move both behind a serverless function (Vercel Function) before promoting the form widely.
 
 ---

@@ -6,7 +6,7 @@ export const SITE_META = {
   keywords: 'Ayush Gupta, Web Developer, Full Stack Developer, React Developer, Django Developer, Portfolio, JavaScript, Python, Tailwind CSS',
   author: 'Ayush Gupta',
   ogUrl: 'https://www.aayushguptadev.in/',
-  ogImage: 'https://www.aayushguptadev.in/og-image.webp',
+  ogImage: 'https://www.aayushguptadev.in/og_image.webp',
   ogImageAlt: 'Ayush Gupta - Web Developer Portfolio',
 }
 

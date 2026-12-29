@@ -1,9 +1,9 @@
-import person1 from '../assets/testimonials/person1.webp'
-import person2 from '../assets/testimonials/person2.webp'
-import person3 from '../assets/testimonials/person3.webp'
-import person4 from '../assets/testimonials/person4.webp'
-import person5 from '../assets/testimonials/person5.webp'
-import person6 from '../assets/testimonials/person6.webp'
+import person1 from '../assets/testimonials/person_1.webp'
+import person2 from '../assets/testimonials/person_2.webp'
+import person3 from '../assets/testimonials/person_3.webp'
+import person4 from '../assets/testimonials/person_4.webp'
+import person5 from '../assets/testimonials/person_5.webp'
+import person6 from '../assets/testimonials/person_6.webp'
 
 // Testimonials Data
 export const TESTIMONIALS = [

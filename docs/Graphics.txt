@@ -1,0 +1,79 @@
+------------------------------------------------------------
+GRAPHICS NAME                         EXACT SIZE        PATH
+------------------------------------------------------------
+
+--- BRAND ---
+Favicon 16                            16 x 16 px        public/favicon-16x16.png
+Favicon 32                            32 x 32 px        public/favicon-32x32.png
+Favicon ICO                           16 x 16 px / 32 x 32 px / 48 x 48 px  public/favicon.ico
+Apple Touch Icon                      180 x 180 px      public/apple-touch-icon.png
+Android Chrome 192                    192 x 192 px      public/android-chrome-192x192.png
+Android Chrome 512                    512 x 512 px      public/android-chrome-512x512.png
+OG Image                              1440 x 810 px     public/og_image.webp
+
+
+--- HERO ---
+Hero                                  1536 x 1024 px    src/assets/images/hero.webp
+
+
+--- ABOUT ---
+About                                 1254 x 1254 px    src/assets/images/about.webp
+
+
+--- CONTACT ---
+Contact                               1536 x 1024 px    src/assets/images/contact.webp
+
+
+--- CERTIFICATES ---
+Certificate 1                         1600 x 900 px     src/assets/certificates/certificates_1.webp
+Certificate 2                         1600 x 900 px     src/assets/certificates/certificates_2.webp
+Certificate 3                         1600 x 900 px     src/assets/certificates/certificates_3.webp
+Certificate 4                         1600 x 900 px     src/assets/certificates/certificates_4.webp
+Certificate 5                         1600 x 900 px     src/assets/certificates/certificates_5.webp
+
+
+--- PROJECTS ---
+Project 1                             1600 x 900 px     src/assets/projects/project_1.webp
+Project 2                             1600 x 900 px     src/assets/projects/project_2.webp
+Project 3                             1600 x 900 px     src/assets/projects/project_3.webp
+
+
+--- TESTIMONIALS ---
+Person 1                              500 x 500 px      src/assets/testimonials/person_1.webp
+Person 2                              500 x 500 px      src/assets/testimonials/person_2.webp
+Person 3                              500 x 500 px      src/assets/testimonials/person_3.webp
+Person 4                              500 x 500 px      src/assets/testimonials/person_4.webp
+Person 5                              500 x 500 px      src/assets/testimonials/person_5.webp
+Person 6                              500 x 500 px      src/assets/testimonials/person_6.webp
+
+
+--- ICONS ---
+CSS Icon                              128 x 128 px      src/assets/icons/css.webp
+Django Icon                           128 x 128 px      src/assets/icons/django.webp
+Git Icon                              128 x 128 px      src/assets/icons/git.webp
+GitHub Icon                           100 x 100 px      src/assets/icons/github1.webp
+HTML Icon                             128 x 128 px      src/assets/icons/html.webp
+JavaScript Icon                       128 x 128 px      src/assets/icons/javascript.webp
+LinkedIn Icon                         100 x 100 px      src/assets/icons/linkedin1.webp
+MySQL Icon                            128 x 128 px      src/assets/icons/mysql.webp
+Python Icon                           128 x 128 px      src/assets/icons/python.webp
+React Icon                            128 x 128 px      src/assets/icons/react.webp
+
+
+--- OTHER ---
+Hi (Wave)                             128 x 128 px      src/assets/hi.webp
+Resume Preview                        900 x 1275 px     src/assets/resume/ayush_gupta_preview.webp
+
+
+--- SCREENSHOTS ---
+Desktop Hero Dark                     1440 x 810 px     src/assets/screenshots/desktop/hero_dark.webp
+Desktop Hero Light                    1440 x 810 px     src/assets/screenshots/desktop/hero_light.webp
+Mobile Hero Dark                      375 x 667 px      src/assets/screenshots/mobile/hero_dark.webp
+Mobile Hero Light                     375 x 667 px      src/assets/screenshots/mobile/hero_light.webp
+
+
+------------------------------------------------------------
+TOTAL GRAPHICS FILES: 40
+------------------------------------------------------------
+
+

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { SITE_META } from '../config/profile.js'
 
 const SITE = 'https://www.aayushguptadev.in'
-const OG_IMAGE = `${SITE}/og-image.webp`
+const OG_IMAGE = `${SITE}/og_image.webp`
 
 const read = (relativePath) =>
   readFileSync(fileURLToPath(new URL(relativePath, import.meta.url)), 'utf8')
