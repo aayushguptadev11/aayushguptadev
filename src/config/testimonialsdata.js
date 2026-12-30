@@ -67,7 +67,7 @@ export const TESTIMONIALS = [
 export const TESTIMONIALS_SECTION = {
   heading: 'What',
   headingHighlight: 'People Say',
-  subtitle: "Feedback from teammates, mentors, and collaborators who I've worked with.",
+  subtitle: "Kind words and feedback from people I have worked with.",
   swipeHint: 'Swipe left or right to navigate',
 }
 

@@ -5,8 +5,8 @@
 export const PROJECTS = [
   {
     id: 1,
-    title: 'HG Blogs — Blogging Platform',
-    desc: 'A full-stack MERN blogging platform designed to create, publish, and manage blog posts with a modern user experience.',
+    title: 'HG Blogs - Blogging Platform',
+    desc: 'Full-stack MERN blogging platform designed to create, publish, and manage blog posts with a modern user experience.',
     fullDesc: 'HG Blogs is a full-stack blogging application built using MongoDB, Express.js, React, and Node.js. It focuses on content management, user-friendly navigation, and a seamless blogging experience.',
     tags: ['React', 'Node.js', 'Express.js', 'MongoDB'],
     category: 'Full Stack',
@@ -16,10 +16,10 @@ export const PROJECTS = [
   },
   {
     id: 2,
-    title: 'Sift — Distraction-Free Learning',
-    desc: 'A distraction-free YouTube learning application designed to help students focus on educational videos without unnecessary distractions.',
+    title: 'Sift - Distraction Free Learning',
+    desc: 'Distraction-free YouTube learning application designed to help students focus on educational videos without unnecessary distractions.',
     fullDesc: 'Sift is a learning-focused application that creates a cleaner YouTube learning experience. It helps students organize and access educational video content in a focused environment.',
-    tags: ['React', 'JavaScript', 'YouTube API', 'CSS'],
+    tags: ['React', 'Vercel', 'YouTube API', 'Hono'],
     category: 'Frontend',
     github: 'https://github.com/aayushguptadev11/Sift',
     live: '#',
@@ -27,10 +27,10 @@ export const PROJECTS = [
   },
   {
     id: 3,
-    title: 'Star Test System — Smart Digital Examination',
-    desc: 'A smart digital examination platform featuring QR-based exam access, automated evaluation, and result management.',
+    title: 'Star Test System - Digital Exams',
+    desc: 'Smart digital examination platform featuring QR-based exam access, automated evaluation, and result management.',
     fullDesc: 'Star Test System is a digital examination platform built to simplify college assessments. It uses Django and Django REST Framework with QR-based exam access, authentication, question management, automatic evaluation, and result analytics.',
-    tags: ['Python', 'Django', 'DRF', 'MySQL'],
+    tags: ['Python', 'Django', 'Django Rest', 'MySQL'],
     category: 'Backend',
     github: 'https://github.com/aayushguptadev11/Star-Test-System',
     live: '#',
@@ -42,7 +42,7 @@ export const PROJECTS = [
 export const PROJECTS_SECTION = {
   heading: 'My',
   headingHighlight: 'Projects',
-  subtitle: "A few projects I've built while learning and growing as a frontend developer.",
+  subtitle: 'A showcase of projects I have built with passion and creativity.',
   viewProject: 'View Project',
   codeLabel: 'Code',
   demoLabel: 'Demo',

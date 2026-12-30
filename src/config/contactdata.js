@@ -5,7 +5,7 @@ import { PROFILE } from './profile.js'
 export const CONTACT_PAGE = {
   heading: "Let's",
   headingHighlight: 'Connect',
-  subtitle: "Open to freelance projects, collaborations, and opportunities. Drop me a message and I'll respond soon.",
+  subtitle: "Have an idea? Let's create something great together.",
   quickInfo: [
     { icon: Mail, label: 'Email', value: PROFILE.email, href: `mailto:${PROFILE.email}` },
     { icon: MapPin, label: 'Location', value: PROFILE.location },

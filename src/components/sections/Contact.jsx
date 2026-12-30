@@ -9,20 +9,6 @@ import { CONTACT_PAGE } from '../../config/contactdata.js'
 import { useModalA11y, useScrollLock } from '../../hooks/useModal'
 
 
-// Env variables — with validation
-const getEnv = (key) => {
-    const value = import.meta.env[key]
-    if (!value && import.meta.env.DEV) {
-        console.warn(`[Portfolio] Missing env variable: ${key}`)
-    }
-    return value || ''
-}
-
-const SHEETDB_URL = getEnv('VITE_SHEETDB_URL')
-const EMAILJS_SERVICE_ID = getEnv('VITE_EMAILJS_SERVICE_ID')
-const EMAILJS_TEMPLATE_ID = getEnv('VITE_EMAILJS_TEMPLATE_ID')
-const EMAILJS_PUBLIC_KEY = getEnv('VITE_EMAILJS_PUBLIC_KEY')
-
 // Rate limiting — 30 seconds cooldown between submissions.
 // sessionStorage (not localStorage) so a fresh visit is never blocked by an old timestamp.
 const COOLDOWN_KEY = 'contact_last_submit'
@@ -131,12 +117,6 @@ const Contact = ({ darkMode }) => {
         if (!validate()) return
         if (cooldown > 0) return
 
-        // Check env variables
-        if (!SHEETDB_URL || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
-            setErrors({ submit: VALIDATION.notConfigured })
-            return
-        }
-
         // Honeypot check — bots fill this, humans don't
         if (formData.website) {
             // Silently reject bot submissions
@@ -148,10 +128,8 @@ const Contact = ({ darkMode }) => {
         setIsSubmitting(true)
 
         try {
-            // Save to Google Sheet + Send email — parallel for speed.
-            // EmailJS is loaded on demand so it stays out of the initial bundle.
-            const { default: emailjs } = await import('@emailjs/browser')
-
+            // Only the site's own function is called. SheetDB and EmailJS keys
+            // live on the server, so the browser never sees them.
             const payload = {
                 firstName: formData.firstName,
                 lastName: formData.lastName,
@@ -160,32 +138,22 @@ const Contact = ({ darkMode }) => {
                 message: formData.message,
             }
 
-            const sheetPromise = fetch(SHEETDB_URL, {
+            const response = await fetch('/api/contact', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    data: { ...payload, date: new Date().toLocaleString('en-IN') }
-                })
-            }).then((response) => {
-                if (!response.ok) {
-                    throw new Error(`SheetDB request failed with status ${response.status}`)
-                }
-                return response
+                body: JSON.stringify(payload),
             })
 
-            const emailPromise = emailjs.send(
-                EMAILJS_SERVICE_ID,
-                EMAILJS_TEMPLATE_ID,
-                payload,
-                EMAILJS_PUBLIC_KEY
-            )
+            if (response.status === 503) {
+                setErrors({ submit: VALIDATION.notConfigured })
+                return
+            }
+            if (!response.ok) {
+                setErrors({ submit: VALIDATION.submitFailed })
+                return
+            }
 
-            const [sheetResult, emailResult] = await Promise.allSettled([sheetPromise, emailPromise])
-            const sheetSaved = sheetResult.status === 'fulfilled'
-            const emailSent = emailResult.status === 'fulfilled'
-
-            if (!sheetSaved) console.error('SheetDB save failed:', sheetResult.reason)
-            if (!emailSent) console.error('EmailJS send failed:', emailResult.reason)
+            const { sheetSaved, emailSent } = await response.json()
 
             // Both channels failed: keep the form data so the visitor can retry.
             if (!sheetSaved && !emailSent) {

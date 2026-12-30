@@ -11,7 +11,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@tailwindcss/vite": "^4.3.3",
     "aos": "^2.3.4",
     "framer-motion": "^13.1.0",

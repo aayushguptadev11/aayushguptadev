@@ -52,7 +52,7 @@ export const CERTIFICATIONS = [
 export const CERTIFICATIONS_SECTION = {
   heading: 'My',
   headingHighlight: 'Certifications',
-  subtitle: 'Continuous learning drives my growth as a developer.',
+  subtitle: 'Professional certifications that reflect my continuous learning.',
   viewCertificate: 'View Certificate',
   downloadLabel: 'Download',
   swipeHint: 'Swipe or tap arrows to navigate',

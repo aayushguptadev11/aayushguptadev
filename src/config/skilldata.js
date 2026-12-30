@@ -14,6 +14,6 @@ export const SKILLS = [
 export const SKILLS_SECTION = {
   heading: 'My',
   headingHighlight: 'Skills',
-  subtitle: "These are the tools I use every day to build things I'm proud of.",
+  subtitle: 'Technologies and tools I use to build modern digital experiences.',
   proficiencyLabel: 'Proficiency',
 }

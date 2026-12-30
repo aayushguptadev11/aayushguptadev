@@ -6,9 +6,9 @@ test('projects config exports PROJECTS array', () => {
   expect(projects.PROJECTS).toBeDefined()
   expect(projects.PROJECTS.length).toBe(3)
   expect(projects.PROJECTS.map((p) => p.title)).toEqual([
-    'HG Blogs — Blogging Platform',
-    'Sift — Distraction-Free Learning',
-    'Star Test System — Smart Digital Examination',
+    'HG Blogs - Blogging Platform',
+    'Sift - Distraction Free Learning',
+    'Star Test System - Digital Exams',
   ])
   expect(projects.PROJECTS[0].category).toBe('Full Stack')
 })

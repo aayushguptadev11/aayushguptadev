@@ -18,9 +18,9 @@ describe('project Code links', () => {
 
   it('links each project Code button to its own GitHub repository', () => {
     const expected = {
-      'HG Blogs — Blogging Platform': 'https://github.com/aayushguptadev11/HG-Blogs',
-      'Sift — Distraction-Free Learning': 'https://github.com/aayushguptadev11/Sift',
-      'Star Test System — Smart Digital Examination': 'https://github.com/aayushguptadev11/Star-Test-System',
+      'HG Blogs - Blogging Platform': 'https://github.com/aayushguptadev11/HG-Blogs',
+      'Sift - Distraction Free Learning': 'https://github.com/aayushguptadev11/Sift',
+      'Star Test System - Digital Exams': 'https://github.com/aayushguptadev11/Star-Test-System',
     }
 
     for (const project of PROJECTS) {

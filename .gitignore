@@ -6,13 +6,12 @@ dist/
 dist-ssr/
 
 # ─── Environment Variables ─────────────────────────
+# .env.local holds local dev credentials; .env.prod holds production values
+# for Vercel. Both are secret and must never be committed.
 .env
 .env.local
-.env.development
-.env.production
-.env.staging
+.env.prod
 .env.*
-!.env.example
 
 # ─── Logs ──────────────────────────────────────────
 logs/
@@ -81,3 +80,6 @@ qa-shots/
 
 # Graphify generated artifacts
 graphify-out/
+
+# Developer related files
+docs/

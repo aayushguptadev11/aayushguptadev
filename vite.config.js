@@ -8,6 +8,10 @@ const htmlEntry = (file) => fileURLToPath(new URL(`./${file}`, import.meta.url))
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // Client-side env vars (social links, WhatsApp button) use bare names in
+  // .env.local (dev) and .env.prod / Vercel (prod), so expose them here.
+  // Server-only contact vars stay hidden.
+  envPrefix: ['GITHUB_URL', 'LINKEDIN_URL', 'WHATSAPP_NUMBER'],
   test: {
     environment: 'jsdom',
     globals: true,

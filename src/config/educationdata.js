@@ -56,6 +56,6 @@ export const EDUCATION = [
 export const EXPERIENCE_SECTION = {
   heading: 'My',
   headingHighlight: 'Education',
-  subtitle: 'My academic journey and the foundation that shaped me as a developer.',
+  subtitle: 'My academic journey and the knowledge shaping my career.',
   pursuingBadge: '✨ Pursuing',
 }

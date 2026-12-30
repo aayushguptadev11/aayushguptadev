@@ -10,6 +10,7 @@ import SectionPlaceholder from "./components/layout/SectionPlaceholder"
 import Hero from "./components/sections/Hero"
 import About from "./components/sections/About"
 import CustomCursor from "./components/ui/CustomCursor"
+import WhatsAppButton from "./components/ui/WhatsAppButton"
 import NotFound from "./components/feedback/NotFound"
 import { scrollToHashTarget } from "./utils/hashScroll"
 
@@ -201,6 +202,9 @@ const App = () => {
       </LazySection>
 
       <CustomCursor darkMode={darkMode} />
+
+      {/* Floating WhatsApp button — sits directly above the scroll-to-top button */}
+      <WhatsAppButton />
 
       {/* Scroll Progress Bar */}
       <div className='fixed top-0 left-0 w-full h-1 z-[100] pointer-events-none'>

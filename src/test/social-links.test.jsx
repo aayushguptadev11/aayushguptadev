@@ -19,8 +19,8 @@ const loadSections = async () => {
 }
 
 const stubSocialEnv = ({ github = '', linkedin = '' } = {}) => {
-  vi.stubEnv('VITE_GITHUB_URL', github)
-  vi.stubEnv('VITE_LINKEDIN_URL', linkedin)
+  vi.stubEnv('GITHUB_URL', github)
+  vi.stubEnv('LINKEDIN_URL', linkedin)
 }
 
 const emptyHrefs = (container) =>
@@ -32,7 +32,7 @@ describe('social links from env', () => {
     vi.resetModules()
   })
 
-  // Breaks this test: navigation.js ignoring VITE_*_URL, or Hero/Footer reading the
+  // Breaks this test: navigation.js ignoring GITHUB_URL/LINKEDIN_URL, or Hero/Footer reading the
   // wrong env key — the link would point somewhere else or disappear.
   it('renders the configured env URLs in the hero and footer', async () => {
     stubSocialEnv({ github: GITHUB, linkedin: LINKEDIN })

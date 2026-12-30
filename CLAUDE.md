@@ -6,6 +6,8 @@ All project-wide custom instructions and guidelines must be followed by the AI a
 - Always follow CLAUDE.md rules 
 - Use ask_user tool for inteacting with me.
 - Don't commit without taking my approval.
+- Follow TDD workflow.
+- Don't run npm test for small changes.
 
 ## Browser Window & Responsive Testing
 - Always open and test Desktop at 1280 × 720px.
@@ -13,4 +15,4 @@ All project-wide custom instructions and guidelines must be followed by the AI a
 - Always open and test Mobile at 405 × 720px.
 
 ## Skills Refference 
-- 
+- Always use relevent skill for relevant task from global .agents directory. 

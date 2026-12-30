@@ -2,33 +2,21 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-// Contact reads import.meta.env at module scope, so each case stubs the env and
-// re-imports the real component. EmailJS is the only external call we replace.
-vi.mock('@emailjs/browser', () => ({ default: { send: vi.fn() } }))
-
-const ENV = {
-  VITE_SHEETDB_URL: 'https://sheetdb.test/api/v1/abc123',
-  VITE_EMAILJS_SERVICE_ID: 'service_test',
-  VITE_EMAILJS_TEMPLATE_ID: 'template_test',
-  VITE_EMAILJS_PUBLIC_KEY: 'public_test',
-}
-
+// Contact calls only the site's /api/contact function. The network is mocked
+// at fetch so the real component and real validation run.
 const fetchMock = vi.fn()
 
-const loadContact = async (env = ENV) => {
+const loadContact = async () => {
   vi.resetModules()
-  for (const [key, value] of Object.entries({
-    VITE_SHEETDB_URL: '',
-    VITE_EMAILJS_SERVICE_ID: '',
-    VITE_EMAILJS_TEMPLATE_ID: '',
-    VITE_EMAILJS_PUBLIC_KEY: '',
-    ...env,
-  })) {
-    vi.stubEnv(key, value)
-  }
   const { default: Contact } = await import('./Contact')
   return Contact
 }
+
+const proxyResponse = (body, { ok = true, status = 200 } = {}) => ({
+  ok,
+  status,
+  json: async () => body,
+})
 
 async function fillValidForm(user) {
   await user.type(screen.getByLabelText('First Name'), 'Ayush')
@@ -45,7 +33,6 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  vi.unstubAllEnvs()
   vi.unstubAllGlobals()
   vi.resetModules()
   vi.restoreAllMocks()
@@ -82,28 +69,26 @@ describe('contact form', () => {
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
-  it('explains that the form is not configured instead of calling a blank endpoint', async () => {
-    vi.spyOn(console, 'warn').mockImplementation(() => {})
+  it('explains that the form is not configured when the proxy returns 503', async () => {
     const user = userEvent.setup()
-    const Contact = await loadContact({ VITE_SHEETDB_URL: '', VITE_EMAILJS_SERVICE_ID: '' })
+    const Contact = await loadContact()
+    fetchMock.mockResolvedValue(proxyResponse({ error: 'not_configured' }, { ok: false, status: 503 }))
     render(<Contact darkMode />)
 
     await fillValidForm(user)
     await user.click(screen.getByRole('button', { name: /Send Message/ }))
 
     expect(
-      screen.getByText('Contact form is not configured. Please check environment variables.')
+      await screen.findByText('Contact form is not configured. Please check environment variables.')
     ).toBeInTheDocument()
-    expect(fetchMock).not.toHaveBeenCalled()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/contact')
   })
 
-  it('saves the message and sends the email, then shows the success dialog', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
+  it('sends the message to the site proxy only, then shows the success dialog', async () => {
     const user = userEvent.setup()
     const Contact = await loadContact()
-    const emailjs = (await import('@emailjs/browser')).default
-    emailjs.send.mockReset().mockResolvedValue({ status: 200 })
-    fetchMock.mockResolvedValue({ ok: true })
+    fetchMock.mockResolvedValue(proxyResponse({ sheetSaved: true, emailSent: true }))
     render(<Contact darkMode />)
 
     await fillValidForm(user)
@@ -114,33 +99,25 @@ describe('contact form', () => {
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
     const [url, init] = fetchMock.mock.calls[0]
-    expect(url).toBe(ENV.VITE_SHEETDB_URL)
+    expect(url).toBe('/api/contact')
     expect(init.method).toBe('POST')
-    expect(JSON.parse(init.body).data).toMatchObject({
+    expect(init.headers['Content-Type']).toBe('application/json')
+    expect(JSON.parse(init.body)).toEqual({
       firstName: 'Ayush',
       lastName: 'Gupta',
       email: 'ayush@example.com',
+      phone: '',
       message: 'I would like to work with you.',
     })
-
-    expect(emailjs.send).toHaveBeenCalledWith(
-      ENV.VITE_EMAILJS_SERVICE_ID,
-      ENV.VITE_EMAILJS_TEMPLATE_ID,
-      expect.objectContaining({ email: 'ayush@example.com' }),
-      ENV.VITE_EMAILJS_PUBLIC_KEY
-    )
 
     expect(screen.getByLabelText('First Name')).toHaveValue('')
     expect(screen.getByRole('button', { name: /Wait \d+s/ })).toBeDisabled()
   })
 
   it('tells the visitor the message was saved when only the email fails', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
     const user = userEvent.setup()
     const Contact = await loadContact()
-    const emailjs = (await import('@emailjs/browser')).default
-    emailjs.send.mockReset().mockRejectedValue(new Error('email down'))
-    fetchMock.mockResolvedValue({ ok: true })
+    fetchMock.mockResolvedValue(proxyResponse({ sheetSaved: true, emailSent: false }))
     render(<Contact darkMode />)
 
     await fillValidForm(user)
@@ -155,12 +132,9 @@ describe('contact form', () => {
   })
 
   it('tells the visitor the email was sent when only the sheet save fails', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
     const user = userEvent.setup()
     const Contact = await loadContact()
-    const emailjs = (await import('@emailjs/browser')).default
-    emailjs.send.mockReset().mockResolvedValue({ status: 200 })
-    fetchMock.mockRejectedValue(new Error('sheetdb down'))
+    fetchMock.mockResolvedValue(proxyResponse({ sheetSaved: false, emailSent: true }))
     render(<Contact darkMode />)
 
     await fillValidForm(user)
@@ -175,12 +149,11 @@ describe('contact form', () => {
   })
 
   it('keeps the typed message when both channels fail so the visitor can retry', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {})
     const user = userEvent.setup()
     const Contact = await loadContact()
-    const emailjs = (await import('@emailjs/browser')).default
-    emailjs.send.mockReset().mockRejectedValue(new Error('email down'))
-    fetchMock.mockRejectedValue(new Error('sheetdb down'))
+    fetchMock.mockResolvedValue(
+      proxyResponse({ sheetSaved: false, emailSent: false }, { ok: false, status: 502 })
+    )
     render(<Contact darkMode />)
 
     await fillValidForm(user)
@@ -191,13 +164,25 @@ describe('contact form', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('shows the retry message when the proxy request itself fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const user = userEvent.setup()
+    const Contact = await loadContact()
+    fetchMock.mockRejectedValue(new Error('network down'))
+    render(<Contact darkMode />)
+
+    await fillValidForm(user)
+    await user.click(screen.getByRole('button', { name: /Send Message/ }))
+
+    expect(await screen.findByText('Something went wrong. Please try again.')).toBeInTheDocument()
+    expect(screen.getByLabelText('First Name')).toHaveValue('Ayush')
+  })
+
   it('clears the submit error when the visitor edits a field', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const user = userEvent.setup()
     const Contact = await loadContact()
-    const emailjs = (await import('@emailjs/browser')).default
-    emailjs.send.mockReset().mockRejectedValue(new Error('email down'))
-    fetchMock.mockRejectedValue(new Error('sheetdb down'))
+    fetchMock.mockRejectedValue(new Error('network down'))
     render(<Contact darkMode />)
 
     await fillValidForm(user)
