@@ -41,12 +41,12 @@ const Footer = ({ darkMode }) => {
 
                     {/* Column 1: Brand */}
                     <div className='col-span-1 sm:col-span-2 lg:col-span-1 text-center lg:text-left'>
-                        <h3 className='text-2xl font-bold mb-3'>
+                        <h3 className='text-2xl font-bold mb-2'>
                             <span style={{ color: darkMode ? 'white' : '#1f2937' }}>{FOOTER_CONTENT.brand}</span>{' '}
                             <span className='text-blue-500'>{FOOTER_CONTENT.brandSuffix}</span>
                         </h3>
                         <p
-                            className='text-sm mb-4 max-w-xs mx-auto lg:mx-0'
+                            className='text-sm mb-5 max-w-xs mx-auto lg:mx-0 leading-relaxed'
                             style={{ color: darkMode ? '#9ca3af' : '#6b7280' }}
                         >
                             {ABOUT_MODAL_DATA.tagline}
@@ -131,12 +131,18 @@ const Footer = ({ darkMode }) => {
                         >
                             {FOOTER_CONTENT.getInTouchTitle}
                         </h4>
-                        <div className='space-y-2.5 mb-5'>
+                        <div
+                            className={`rounded-2xl border p-4 sm:p-0 sm:rounded-none sm:border-0 space-y-3 sm:space-y-2.5 mb-5 ${
+                                darkMode
+                                    ? 'bg-white/5 border-white/10 sm:bg-transparent'
+                                    : 'bg-white/70 border-gray-200 sm:bg-transparent'
+                            }`}
+                        >
                             <div className='flex items-center gap-2 justify-center lg:justify-start'>
                                 <Mail className='w-3.5 h-3.5 text-blue-500 shrink-0' />
                                 <a
                                     href={`mailto:${PROFILE.email}`}
-                                    className='text-sm inline-flex items-center py-1 -my-1 transition-colors duration-300 hover:text-blue-500'
+                                    className='text-sm inline-flex items-center py-1 -my-1 break-all transition-colors duration-300 hover:text-blue-500'
                                     style={{ color: darkMode ? '#9ca3af' : '#6b7280' }}
                                 >
                                     {PROFILE.email}
@@ -158,8 +164,8 @@ const Footer = ({ darkMode }) => {
                             href='#contact'
                             whileHover={{ scale: 1.03, y: -1 }}
                             whileTap={{ scale: 0.97 }}
-                            className='inline-flex items-center gap-2 px-5 py-3
-                            rounded-xl text-sm font-semibold transition-all duration-300
+                            className='inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3.5 sm:py-3
+                            rounded-2xl sm:rounded-xl text-sm font-semibold transition-all duration-300
                             hover:shadow-[0_0_20px_rgba(59,130,246,0.3)]'
                             style={{
                                 background: 'linear-gradient(to right, #3b82f6, #06b6d4)',
@@ -181,7 +187,7 @@ const Footer = ({ darkMode }) => {
                 />
 
                 {/* Bottom Bar */}
-                <div className='flex flex-col sm:flex-row justify-between items-center gap-3'>
+                <div className='flex flex-col sm:flex-row justify-between items-center gap-2 sm:gap-3 text-center'>
                     <p
                         className='text-xs'
                         style={{ color: darkMode ? '#6b7280' : '#9ca3af' }}

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types'
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useState, useEffect, useId, useRef } from "react"
-import { Sun, Moon, X, Menu } from 'lucide-react';
+import { Sun, Moon, X, Menu, Send } from 'lucide-react';
 import { NAV_LINKS, NAV_CONTENT } from '../../config/navigation.js'
 import { PROFILE } from '../../config/profile.js'
 import { useModalA11y, useScrollLock } from '../../hooks/useModal'
@@ -491,9 +491,10 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
               }`}
             >
               <div className="p-3 sm:p-4">
-                <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {navItems.map((item, index) => {
                     const isActive = activeSection === item.href.slice(1)
+                    const Icon = item.icon
                     return (
                       <motion.a
                         key={item.name}
@@ -504,27 +505,28 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                           delay: prefersReducedMotion ? 0 : 0.05 + index * 0.03,
                           duration: motionDuration(prefersReducedMotion, 0.22),
                         }}
-                        whileTap={{ scale: 0.98 }}
+                        whileTap={{ scale: 0.97 }}
                         onClick={(e) => handleNavClick(e, item)}
                         aria-current={isActive ? 'location' : undefined}
-                        className={`flex min-h-12 items-center gap-2.5 rounded-xl px-3
-                          font-medium transition-colors duration-200 ${
+                        className={`flex min-h-12 items-center gap-2 rounded-xl border px-2.5
+                          text-[13px] font-medium transition-colors duration-200
+                          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:px-3 sm:text-sm ${
                           isActive
-                            ? darkMode
-                              ? 'bg-blue-500/15 text-blue-400'
-                              : 'bg-blue-500/10 text-blue-600'
+                            ? 'border-transparent bg-linear-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/25'
                             : darkMode
-                              ? 'text-gray-300 hover:bg-white/5 hover:text-white'
-                              : 'text-gray-700 hover:bg-gray-900/5 hover:text-blue-600'
+                              ? 'border-white/10 bg-white/5 text-gray-300 hover:border-white/20 hover:bg-white/10 hover:text-white'
+                              : 'border-gray-200 bg-white/70 text-gray-700 hover:border-blue-300 hover:bg-white hover:text-blue-600'
                         }`}
                       >
-                        <span
-                          aria-hidden="true"
-                          className={`w-1 h-5 rounded-full shrink-0 ${
-                            isActive ? 'bg-linear-to-b from-blue-500 to-cyan-500' : 'bg-transparent'
-                          }`}
-                        />
-                        {item.name}
+                        {Icon && (
+                          <Icon
+                            aria-hidden="true"
+                            className={`w-4 h-4 shrink-0 ${
+                              isActive ? 'text-white' : darkMode ? 'text-blue-400' : 'text-blue-600'
+                            }`}
+                          />
+                        )}
+                        <span className="truncate">{item.name}</span>
                       </motion.a>
                     )
                   })}
@@ -538,11 +540,14 @@ const Navbar = ({ darkMode, toggleDarkMode }) => {
                     delay: prefersReducedMotion ? 0 : 0.05 + navItems.length * 0.03,
                     duration: motionDuration(prefersReducedMotion, 0.22),
                   }}
+                  whileTap={{ scale: 0.97 }}
                   onClick={(e) => handleNavClick(e, { name: 'Contact', href: '#contact' })}
-                  className="mt-3 flex min-h-12 items-center justify-center rounded-xl
+                  className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl
                     bg-linear-to-r from-blue-500 to-cyan-500 font-semibold text-white
-                    shadow-md transition-shadow hover:shadow-lg hover:shadow-blue-500/25"
+                    shadow-md transition-shadow hover:shadow-lg hover:shadow-blue-500/25
+                    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
                 >
+                  <Send aria-hidden="true" className="w-4 h-4" />
                   {NAV_CONTENT.hireMe}
                 </motion.a>
               </div>

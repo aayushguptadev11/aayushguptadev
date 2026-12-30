@@ -1,15 +1,25 @@
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
+import {
+  Award,
+  Code2,
+  FolderGit2,
+  GraduationCap,
+  Home,
+  Mail,
+  MessageSquareQuote,
+  User,
+} from 'lucide-react'
 
 // Navigation Links
 export const NAV_LINKS = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Education', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Testimonials', href: '#testimonials' },
-  { name: 'Certifications', href: '#certifications' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '#home', icon: Home },
+  { name: 'About', href: '#about', icon: User },
+  { name: 'Skills', href: '#skills', icon: Code2 },
+  { name: 'Education', href: '#experience', icon: GraduationCap },
+  { name: 'Projects', href: '#projects', icon: FolderGit2 },
+  { name: 'Testimonials', href: '#testimonials', icon: MessageSquareQuote },
+  { name: 'Certifications', href: '#certifications', icon: Award },
+  { name: 'Contact', href: '#contact', icon: Mail },
 ]
 
 // Navigation Content
