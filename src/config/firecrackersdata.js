@@ -22,7 +22,7 @@ export const FIRECRACKERS_CONFIG = {
   intensity: {
     desktop: {
       maxRockets: 5,
-      particlesPerBurst: 45,
+      particlesPerBurst: 50,
       launchGapMs: 500,
       frameInterval: 1000 / 60,
     },
