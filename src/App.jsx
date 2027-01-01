@@ -10,6 +10,7 @@ import SectionPlaceholder from "./components/layout/SectionPlaceholder"
 import Hero from "./components/sections/Hero"
 import About from "./components/sections/About"
 import CustomCursor from "./components/ui/CustomCursor"
+import Firecrackers from "./components/ui/Firecrackers"
 import WhatsAppButton from "./components/ui/WhatsAppButton"
 import NotFound from "./components/feedback/NotFound"
 import { scrollToHashTarget } from "./utils/hashScroll"
@@ -163,9 +164,11 @@ const App = () => {
     <ErrorBoundary>
     <div className={
       darkMode
-      ? 'bg-linear-to-br from-gray-900 via-[#0d182e] to-gray-900 min-h-screen'
-      : 'bg-linear-to-br from-gray-50 to-blue-50 min-h-screen'
+      ? 'relative isolate bg-linear-to-br from-gray-900 via-[#0d182e] to-gray-900 min-h-screen'
+      : 'relative isolate bg-linear-to-br from-gray-50 to-blue-50 min-h-screen'
     }>
+      <Firecrackers darkMode={darkMode} />
+      <div className='relative z-10'>
       <Navbar darkMode = {darkMode} toggleDarkMode = {toggleDarkMode}/>
       <a
         href="#main-content"
@@ -234,6 +237,7 @@ const App = () => {
           </motion.button>
         )}
       </AnimatePresence>
+      </div>
     </div>
     </ErrorBoundary>
   )

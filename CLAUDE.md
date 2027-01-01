@@ -3,7 +3,8 @@
 All project-wide custom instructions and guidelines must be followed by the AI agent.
 
 ## General Rules 
-- Always follow CLAUDE.md rules 
+- Always follow CLAUDE.md rules. 
+- Run all tasks in small batches.
 - Use ask_user tool for inteacting with me.
 - Don't commit without taking my approval.
 - Follow TDD workflow.

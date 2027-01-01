@@ -97,6 +97,7 @@ The site runs on Vercel. Every push to the `main` branch deploys a new version a
 | ⚡ Fast first load | Sections and images load only when needed. |
 | ♿ Accessible modals | Focus trap, Escape to close, and scroll lock. |
 | 🧭 Real 404 page | A wrong link returns a proper HTTP 404 page. |
+| 🎆 Festive background | Soft firecracker bursts sit behind the page and follow the theme. |
 
 ## 🧑‍💻 Experience
 
